@@ -67,10 +67,27 @@ Do not quote USD 3,000 to a Mandalay cake shop. Benchmarks from live Myanmar age
 | Market guide | E-commerce | 5,000,000 – 10,000,000+ |
 | Market guide | Social retainer, freelancer tier | 500,000 – 900,000 / month |
 
-**Recommended positioning:** a **"Facebook-to-website" package at 700,000–1,500,000 MMK**
-(domain, SSL, mobile-speed-optimised, Burmese/English/Chinese, Messenger + Viber CTAs, Google
-Business Profile setup). Charge **50% upfront** — that is the standard local payment structure.
-Add a **150,000–300,000 MMK/year** care plan for domain, hosting, backups, and monthly edits.
+**Recommended positioning (revised for a starter):** a three-step ladder, so a business that has
+never had a website can say yes to the first rung.
+
+| Package | MMK | Contents |
+|---|---|---|
+| Starter | **500,000** | 3–4 sections, one page, Viber CTA, mobile-tested, `.com` included |
+| Standard | **750,000** | 5–7 sections, bilingual, gallery, programme or price table |
+| Full | **1,000,000–1,500,000** | catalogue or multi-campus structure, Chinese-language set |
+
+Charge **50% upfront** — the standard local payment structure. Add **150,000–300,000 MMK/year**
+care. Note the benchmark directly above: Tha Khin sells a simple 7-page site at 400,000, so 500,000
+is competitive rather than cheap, and the design work here is stronger than a template.
+
+
+### Hosting and domain, decided
+
+**Use `.com`, never `.com.mm`, for these clients.** `.com.mm` costs $99–133/year against ~$12 for a
+`.com`, requires a Myanmar company registration certificate, and — the wall — Myanmar regulation
+requires it to resolve through **local Myanmar nameservers**, so it cannot simply be pointed at
+Cloudflare the way a `.com` can. Full detail and the free-database stack are in
+`operations/hosting-playbook.md`.
 
 > **Quote in MMK.** MMK was ~4,520/USD with ~25% annual inflation. Include a clause allowing
 > quarterly fee review pegged to USD or CPI on any retainer of 6+ months.
