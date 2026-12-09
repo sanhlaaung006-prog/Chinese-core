@@ -115,6 +115,7 @@
     <button class="chip" data-f="noweb">Has no website</button>
     <button class="chip" data-f="china">China-linked</button>
     <button class="chip" data-f="visited">Called</button>
+    <button class="chip" id="exportBtn" style="border-color:#33501a;color:#9eff00">Export CSV</button>
   </div>
 </div>
 
@@ -130,23 +131,23 @@
 <script>
 const LEADS = [
   // ---------- Priority 1-10: first calls ----------
-  {n:"CSK Chinese Language Centre", city:"Mandalay", cat:"Chinese language", fb:119891, web:null, prio:1, china:true,
+  {n:"CSK Chinese Language Centre", tiktok:"cskchinesecentre", city:"Mandalay", cat:"Chinese language", fb:119891, web:null, prio:1, china:true,
    phone:"+959778882114", email:"chinesecsk@gmail.com", area:"Yay Ni Canal St, Mahar Aung Myay",
    angle:"Since 2003. 92% recommend (324 reviews). Its directory listing uses its Facebook URL as its website. Pitch: site + white-labelled HSK practice app + enrolment form."},
 
-  {n:"Chel Chinese Class", city:"Mandalay", cat:"Chinese language", fb:24217, web:null, prio:2, china:true,
+  {n:"Chel Chinese Class", tiktok:"chelchineseclass2023", contact:"Viber/Telegram 09952548131", city:"Mandalay", cat:"Chinese language", fb:24217, web:null, prio:2, china:true,
    phone:"+959799280485", email:"chelauthor@gmail.com", area:"68B, 111×112 St",
    angle:"Posts daily teaching content — already creating content with nowhere permanent to put it. 100% recommend (17 reviews)."},
 
-  {n:"Sandar Chinese Language Center", city:"Mandalay", cat:"Chinese language", fb:24233, web:null, prio:3, china:true,
+  {n:"Sandar Chinese Language Center", tiktok:"sandarchineseschool", city:"Mandalay", cat:"Chinese language", fb:24233, web:null, prio:3, china:true,
    phone:"+959407019944", email:"sandarchinese150@gmail.com", area:"69th St, bet. 41st & 42nd",
    angle:"30K followers. Serves university students and adults. 100% recommend (14 reviews). No domain."},
 
-  {n:"UNITY Private School – Mandalay", city:"Mandalay", cat:"Private school", fb:40767, web:null, prio:4, china:false,
+  {n:"UNITY Private School – Mandalay", tiktok:"unityprivateschool", city:"Mandalay", cat:"Private school", fb:40767, web:null, prio:4, china:false,
    phone:"", email:"", area:"Mandalay (KG/Year-1 → Grade-11/Year-12)",
    angle:"40K followers, full K-12 school, no website. Online admission form + fee schedule is an easy ROI story for parents."},
 
-  {n:"MK Myanmar – Jade & Jewellery", city:"Mandalay", cat:"Jade / jewellery", fb:136686, web:null, prio:5, china:true,
+  {n:"MK Myanmar – Jade & Jewellery", tiktok:"mk.myanmarjade.offical", city:"Mandalay", cat:"Jade / jewellery", fb:136686, web:null, prio:5, china:true,
    phone:"+959777398549", email:"kmin66149@gmail.com", area:"Yadanar Mall 2F, No.B-130, 78th & 34th",
    angle:"Largest jade retailer found — 140K followers, no site. Sells to Chinese buyers: a Chinese-language catalogue site is a direct sales channel."},
 
@@ -158,7 +159,7 @@ const LEADS = [
    phone:"+959779797708", email:"77cakesmdy@gmail.com", area:"73rd St, bet. 34th & 35th",
    angle:"41K followers, orders taken entirely by DM. Occasion reminders + order form. Cheap build, fast visible win."},
 
-  {n:"BOSS Express", city:"Yangon", cat:"Bus / transport", fb:119994, web:null, prio:8, china:false,
+  {n:"BOSS Express", contact:"Easybook + 12Go agents take commission", city:"Yangon", cat:"Bus / transport", fb:119994, web:null, prio:8, china:false,
    phone:"", email:"", area:"Yangon ↔ Mandalay VIP coach",
    angle:"120K followers, no website, no online booking. Rival Shwe Mandalar Express already sells seats online at 52,000 MMK. Sharpest 'you lose money today' pitch here."},
 
@@ -318,7 +319,7 @@ const LEADS = [
    phone:"+959446005507", email:"", area:"35th St, near circular road (Nor Shi La store)",
    angle:"92% recommend from 1,090 reviews — exceptional offline reputation, zero owned web presence. Menu + reservation + Maps."},
 
-  {n:"Goldenfly Cake & Bake", city:"Mandalay", cat:"Bakery", fb:28139, web:null, prio:49, china:false,
+  {n:"Goldenfly Cake & Bake", tiktok:"goldenflycake", contact:"Viber/Telegram 09961000096", wechat:"Goldenfly 2002", city:"Mandalay", cat:"Bakery", fb:28139, web:null, prio:49, china:false,
    phone:"+959769000096", email:"butterflycakeshop9@gmail.com", area:"78/103, Hnin Si St",
    angle:"36K followers, 96% recommend (26). Sells via Viber/Telegram. Shared product catalogue + order form."},
 
@@ -376,7 +377,7 @@ const LEADS = [
    phone:"+959953141311", email:"yangon@wforwedding.com", area:"20 Kone Myint Yeiktha Ave, Mayangone",
    angle:"50K followers. Site exists (has a .com.mm). Audit + e-commerce for invitations and favours."},
 
-  {n:"Shwe Mandalar Express", city:"Yangon", cat:"Bus / transport", fb:0, web:"shwemandalarexpress.com.mm", prio:62, china:false,
+  {n:"Shwe Mandalar Express", contact:"sells direct online", city:"Yangon", cat:"Bus / transport", fb:0, web:"shwemandalarexpress.com.mm", prio:62, china:false,
    phone:"", email:"", area:"Yangon ↔ Mandalay ↔ Bagan ↔ Pyin Oo Lwin",
    angle:"NOT a gap lead — it is your proof. Sells 52,000 MMK seats online with real seat selection. Use it to threaten BOSS Express."},
 
@@ -453,6 +454,10 @@ function render(){
       ${l.web
         ? `<div class="has">Has site: <b style="color:#9ecbff">${l.web}</b> — upgrade lead</div>`
         : `<div class="gap">✕ No website found</div>`}
+      ${l.tiktok?`<div class="row"><b>TikTok:</b> <a href="https://www.tiktok.com/@${l.tiktok}" target="_blank" rel="noopener" style="color:#8ab4f8">@${l.tiktok}</a></div>`:''}
+      ${l.telegram?`<div class="row"><b>Telegram:</b> <a href="https://t.me/${l.telegram.replace('@','')}" target="_blank" rel="noopener" style="color:#8ab4f8">${l.telegram}</a></div>`:''}
+      ${l.contact?`<div class="row"><b>Messaging:</b> ${l.contact}</div>`:''}
+      ${l.wechat?`<div class="row"><b>WeChat:</b> ${l.wechat}</div>`:''}
       ${l.area?`<div class="row"><b>Where:</b> ${l.area}</div>`:''}
       ${l.phone?`<div class="row"><b>Phone:</b> ${l.phone}</div>`:''}
       ${l.email?`<div class="row"><b>Email:</b> ${l.email}</div>`:''}
@@ -492,6 +497,15 @@ document.querySelectorAll('.chip[data-f]').forEach(c => {
     filter = c.dataset.f;
     render();
   });
+});
+
+el('exportBtn').addEventListener('click', () => {
+  const cols = ['n','city','cat','fb','web','phone','email','tiktok','telegram','contact','wechat','angle'];
+  const esc = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
+  const csv = [cols.join(',')].concat(DATA.map(l => cols.map(c => esc(l[c])).join(','))).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'myanmar-leads.csv'; a.click();
 });
 
 render();

@@ -225,7 +225,7 @@ Mandalay case studies to show.
 
 | Business | Followers | Website? | Angle |
 |---|---|---|---|
-| **BOSS Express** | **119,994 likes** | **NONE** | Yangon–Mandalay VIP bus, **120K followers, no website, no online booking**. Competitor Shwe Mandalar Express *does* have online seat booking (`shwemandalarexpress.com.mm`, 52,000 MMK/seat). **This is the sharpest competitive-gap pitch in the entire document.** |
+| **BOSS Express** | **119,994 likes** | **NONE (own site)** | Yangon–Mandalay VIP bus, 120K followers, no website of its own. **Correction to an earlier draft:** they are NOT unbookable online — they sell through third-party agents **Easybook** and **12Go**, who take commission per ticket. Shwe Mandalar Express, by contrast, sells direct at `shwemandalarexpress.com.mm` (52,000 MMK/seat). So the pitch is not "you have no booking" — it's "**you are renting your ticket desk and paying commission on every seat, with no customer data**. Sell direct and keep the margin." Stronger, and it survives scrutiny. |
 | **Shwe Mandalar Express** | n/a | shwemandalarexpress.com.mm (working booking flow) | **Proof that Myanmar customers will book online** — use as social proof, and as the threat in the BOSS Express pitch. |
 
 **Logistics firms that already have sites (not leads — competitive intel):** KOSPA
@@ -340,8 +340,9 @@ The searches used here are repeatable. These are the highest-yield sources:
    single opportunity in Mandalay.
 6. **ကျော်ကြား Car ShowRoom** — 70K followers, daily car posts, no searchable stock.
 7. **77 Cakes Mandalay** — 41K followers, DM-only ordering. Fast, cheap, demonstrable win.
-8. **BOSS Express** — 120K followers, VIP Yangon–Mandalay, and a direct competitor already sells
-   tickets online. Easiest "you are losing money today" pitch in this document.
+8. **BOSS Express** — 120K followers, VIP Yangon–Mandalay. They already sell through Easybook and
+   12Go and pay commission on every ticket; the pitch is owning the booking desk and the customer
+   data, not starting from zero.
 9. **Confidence Japanese Language Centre** — 134K followers, no website. Biggest education
    opportunity in Yangon.
 10. **Rainbow Nail Beauty Studio** — 41K followers, publicly posts that they are **booked out every
