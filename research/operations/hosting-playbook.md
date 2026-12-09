@@ -58,6 +58,63 @@ on the invoice at cost, and move on.
 
 ---
 
+
+## Starting with no capital
+
+You do not need a domain to make a first sale, and you should not buy one for a client.
+
+**The domain is the client's cost, and it comes out of their deposit.** A 500,000 MMK package takes
+250,000 upfront. A `.com` is about 55,000 MMK. So the client's own deposit pays for their own
+domain, and you are never out of pocket. Register it in *their* name, take the cost as a line on
+the invoice at cost, and move on.
+
+That single reframing removes the capital problem entirely. You are not funding the client's
+domain; you are passing through a cost they were always going to pay.
+
+### What you show before any money changes hands
+
+Launch the concept on **`clientsite.pages.dev`**. Free, HTTPS, fast, live in minutes. Send that
+address in the Viber message as the preview.
+
+It is honest: a `pages.dev` address is clearly a work in progress, and the pitch already says the
+page is a design concept, not a live site. Nobody expects a finished domain at the proposal stage.
+
+Then the offer is simple: *"ဒိုမိန်း နာမည်အတွက် ၅၅,၀၀၀ လောက် ကုန်ပါမယ်။ အဲဒါက ဆိုင်နာမည်နဲ့ ဖြစ်ရပါမယ်။
+ဒီဇိုင်း အတည်ဖြစ်ရင် ဒိုမိန်း ဝယ်ပြီး ဆိုင်နာမည်နဲ့ လွှင့်ပေးပါမယ်။"*
+
+If a client refuses even to pay for their own domain, they are telling you something about how the
+whole project will go. Believe them and walk.
+
+### If you still want a real-looking address with zero money
+
+Ranked by how much I would trust them for a paying client:
+
+| Option | Cost | Wait | Honest verdict |
+|---|---|---|---|
+| **`clientsite.pages.dev`** | free | instant | **Use this.** Clean, HTTPS, obviously a preview. |
+| **`clientsite.vercel.app`** | free | instant | Same idea, if you deploy on Vercel. |
+| **GitHub Student Pack** | free 1 year | verify student status | If you are a student: a free `.me` at Namecheap and a free domain at Name.com on 25+ extensions. Best free real domain that exists. Read the terms; renewal is paid. |
+| **EU.org** (`yourname.eu.org`) | free forever | **weeks to months**, manual review | Real DNS control, has run since 1996. Too slow to plan a launch around. |
+| **is-a.dev** | free | a few days, GitHub PR | For developer portfolios only. Site must already be live. Not for a client's business. |
+| **dpdns.org** | free | minutes | Freenom's successor by reputation. A subdomain of someone else's name. |
+| **Freenom (.tk/.ml/.ga/.cf/.gq)** | ~~free~~ | — | **Dead.** Paused 2023 after Meta sued, ICANN terminated it, ~12.6 million domains stopped resolving. Now sells at about €10/year. Do not plan on it. |
+
+**Do not put a paying client on a free subdomain.** The address carries someone else's name, you
+cannot take it with you, and the operator can withdraw it. OK for your own portfolio, not for a
+business being handed over.
+
+### The honest sequence with no money
+
+1. Build the concept on `pages.dev`. Free.
+2. Pitch it. The preview URL is fine for a proposal.
+3. Client says yes and pays 50%.
+4. **Their deposit buys their domain**, in their name.
+5. Point the domain at Pages. Done.
+
+You never spend a kyat of your own on infrastructure. The only thing you are spending is time.
+
+---
+
 ## The build, in order
 
 1. **Collect content before you build.** Real photos, logo, price list, opening hours, phone and
@@ -248,3 +305,86 @@ The honest answer to "can you set it up for me": **the account, the domain and t
 sign-off have to be yours, not mine.** I can write the build and the deploy config. The three
 things that need a human are the payment method, the domain being in the client's name, and the
 written sign-off on prices and photos. Those are also the three things that protect you later.
+
+---
+
+## The full free stack — beyond Cloudflare
+
+You asked for everything free, stacked, not just Cloudflare. Here it is, by job. Every row was
+checked in late 2026; free tiers change, so re-check before you build a business on one.
+
+### Tier 1 — host the thing
+
+| Service | Free allowance | Catch | Use for |
+|---|---|---|---|
+| **Cloudflare Pages** | unlimited static bandwidth, 500 builds/mo, 20,000 files | 48-hour new-project limit on new accounts | **Default.** Fastest in Myanmar, free SSL. |
+| **Cloudflare Workers** | 100K requests/day | Static assets are free; anything that runs code counts | Forms, APIs, small logic |
+| **Vercel** | 100 GB bandwidth/mo, generous builds | Free tier is **non-commercial** — a business site technically violates it | Personal projects and your own portfolio only |
+| **Netlify** | 100 GB bandwidth, 300 build-min/mo | Bandwidth overage is billable | Alternative if Cloudflare is blocked for you |
+| **GitHub Pages** | 100 GB/mo, 1 GB site | Public repos only; no server-side anything | Docs, your portfolio, quick demos |
+
+**Read that Vercel line again.** Their hobby tier forbids commercial use. Hosting a client's shop
+on Vercel free is a terms violation, and if it gets popular enough to notice, you lose the site. Use
+Cloudflare Pages for clients.
+
+### Tier 2 — data
+
+| Service | Free allowance | Catch | Use for |
+|---|---|---|---|
+| **Cloudflare D1** | 5M reads + 100K writes/day, 5 GB, 10 DBs | Limits are **per account** — one busy site can starve the others | Products, bookings, prices |
+| **Cloudflare KV** | 100K reads/day, 1K writes/day | 1,000 writes a day is tiny | Settings, redirects, cached fragments |
+| **Cloudflare R2** | 10 GB storage, **no egress fees** | S3-style API | Images and files instead of bloating the repo |
+| **Supabase** | 500 MB DB, 1 GB files, 5 GB egress, 50K users | **Pauses after 7 days of inactivity** — the client's site goes down | When you need logins or a real admin panel |
+| **Neon** | Serverless Postgres, generous | Sleeps when idle; first query is slow | Postgres without Supabase's pause risk |
+| **Turso** | 100 DBs, 5 GB, 500M reads/mo | Being acquired by Supabase — watch it | Edge SQLite if D1's write cap bites |
+| **Firebase (Firestore)** | 1 GB storage, 50K reads/day | Google lock-in; messy pricing if it grows | Only if the client already lives in Google |
+
+### Tier 3 — the things clients actually ask for
+
+| Service | Free allowance | Catch | Use for |
+|---|---|---|---|
+| **FormSubmit** | 50 submissions/mo | One form per free account | Contact form → their email, no backend |
+| **Google Forms** | unlimited | Looks like Google; not on-brand | Quick intake form while you build |
+| **Cloudflare Images** | limited free transform quota | Paid past the allowance | Resizing shop photos automatically |
+| **GitHub** | unlimited public + private repos | — | Every project. Non-negotiable. |
+| **Resend** | 100 emails/day, 3,000/mo | Needs a verified sending domain — i.e. a real domain | Order confirmations, later stage |
+| **Telegram Bot API** | free, unlimited | Customer must use Telegram | Instant "new enquiry" alerts to your phone |
+| **UptimeRobot** | 50 monitors, 5-min checks | Free tier emails only | Know before the client does when a site dies |
+
+### Tier 4 — do the work
+
+| Service | Free allowance | Use for |
+|---|---|---|
+| **Figma** | 3 files, unlimited viewers | Wireframes and showing clients a design |
+| **Google Fonts** | free, self-hostable | Never pay for type |
+| **Unsplash / Pexels** | free, commercial use allowed | Placeholder photography — **never for a live client site**, see the trap |
+| **Cloudflare Web Analytics** | free | Traffic numbers to show the client in month one |
+| **GitHub Actions** | 2,000 min/mo | Auto-rebuild and deploy on every push |
+
+### The stack I would actually run
+
+For a 500,000 MMK client site, all free, no card:
+
+```
+GitHub            — source of truth
+Cloudflare Pages  — hosting, HTTPS, unlimited static bandwidth
+Cloudflare D1     — only if they need to edit stock themselves
+FormSubmit        — contact form into their email
+Telegram bot      — "new enquiry" ping to your phone
+UptimeRobot       — you find out before they do
+Cloudflare Analytics — the report you show in month one
+```
+
+Total monthly cost: **0 MMK**. Total setup time: an afternoon.
+
+### What you should be willing to pay for, when money comes
+
+Only two things, and both are about trust rather than features:
+
+1. **A `.com` domain, ~55,000 MMK/yr** — the client pays, at cost.
+2. **Cloudflare Workers Paid, $5/mo** — the day a client's traffic exceeds 100,000 daily requests.
+   That is a good problem, and at that point the client is paying you care fees that cover it.
+
+Everything else can stay free for years. Do not stack more services than this; every service you
+add is another thing that can break, another login, another invoice, and another way to lose a
+client's data.
