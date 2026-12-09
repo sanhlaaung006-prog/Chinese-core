@@ -35,7 +35,7 @@ MK အတွက် သီးသန့် ရေးဆွဲထားတဲ့ �
 
 လေးစားစွာဖြင့်
 ဟိန်းမင်းစံ
-heinminsan.work@gmail.com
+sanhlaaung006@gmail.com
 
 ---
 

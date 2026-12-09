@@ -91,7 +91,8 @@ in Mandalay can offer that.
 |---|---|---|---|---|
 | **CSK Chinese Language Centre** | **119,891 likes** | Yay Ni Canal St, bet. 39th A & 40th St / 72nd–73rd St, Mahar Aung Myay, Mandalay · +95 9 778 882114 · chinesecsk@gmail.com · TikTok @cskchinesecentre · since 2003 | **NONE** (directory lists Facebook as its website) | Flagship target. 119K followers, 92% recommend (324 reviews), zero web presence. Pitch: site + HSK app + enrolment form. |
 | **Chel Chinese Class** | 24,217 followers | **68B**, 111×112, Mandalay · +95 9 799 280485 · **enrolment Viber/Telegram 09952548131** · chelauthor@gmail.com | **NONE** | 100% recommend (17 reviews). Training centre for Chinese speaking skills and HSK. Constant lesson-style posts — they already make content, they have nowhere to keep it. |
-| **Sandar Chinese Language Center** | 24,233 likes / 30K followers | 69 Street, bet. 41 & 42, Mandalay · +95 9 40701 9944 · sandarchinese150@gmail.com · TikTok @sandarchineseschool | **NONE** | 100% recommend (14 reviews). Teaching Chinese for university students and adults, **Mandalay AND Yangon campuses**. Sells a **6 Months Job Package, Basic to HSK 4, certificate on completion**; also Regular Class (HSK-based) and Young Learner Class ages 6–13. Money lead: a career package, not a hobby course. |
+| **Sandar Chinese Language Center** (Mandalay) | 24,233 likes / 30K followers | 69 Street, bet. 41 & 42, Mandalay · +95 9 40701 9944 · sandarchinese150@gmail.com · TikTok @sandarchineseschool | **NONE** | 100% recommend (14 reviews). Teaching Chinese for university students and adults. Sells a **6 Months Job Package, Basic to HSK 4, certificate on completion**; also Regular Class (HSK-based) and Young Learner Class ages 6–13. Money lead: a career package, not a hobby course. **Posts also reference a Yangon campus — unverified, no address found.** |
+| **Sandar Chinese Language Center** (Lashio) | 41,088 likes / 46K followers | Block 12, Thanlwan Street, Lashiogyi · +95 9 40701 9933 · sandarlaminlay150@gmail.com | **NONE** | 98% recommend (49 reviews). **A separate page and a separate business** from the Mandalay centre — different phone, different inbox, different Lashiogyi address. Do not merge the two leads. |
 | **PCLC Chinese Language Centre** | 130 followers | Mandalay · +95 9 970 633119 · Telegram @pclc03 | **NONE** | Small/new. Lower budget, but fast yes and good portfolio filler. |
 | **Goal Chinese Language Center** | 3,745 likes / 4.1K followers | Mandalay · +95 9 40142 0240 | **NONE** | Mid-size, active. |
 | **Shwe Pyi Thit Agricultural Machinery** | 46,810 likes / 55K followers | 69(A) St, bet. 132nd & 133rd, Satmhu(1), Mandalay · +95 9 44272 1002 | **NONE** | (Not a language school — see Tier B. Listed here only as a scale comparison.) |
@@ -398,9 +399,15 @@ Copy is limited to what Sandar publishes: 24,233 likes, 100% from 14 reviews, 69
 certificate, Regular Class, and Young Learner Class for ages 6–13. **No fee appears.** The dark
 card reads "ဈေးနှုန်း မေးပါ / FEES ON REQUEST".
 
-Two things were deliberately left out because they are NOT verified: the street address of the
-Yangon campus, and any claim that the 6-month package guarantees a job. The card says it
-prepares you for the workplace, which is what their own copy says.
+**Corrected after fact-checking.** The first version of this page said "Mandalay · Yangon" and put
+a Yangon card on it. There is no verifiable Yangon address, phone or page. What does exist is a
+second, separate Sandar page in **Lashio** — Block 12, Thanlwan Street, 09 40701 9933,
+sandarlaminlay150@gmail.com, 41,088 likes, 98% from 49 reviews. The page now shows Mandalay and
+Lashio, each with its own number, and the header lists all three cities because Sandar's own posts
+name a Yangon campus.
+
+Also left out: any claim that the 6-month package guarantees a job. Their copy says it prepares
+you for the workplace, so the page says the same.
 
 
 

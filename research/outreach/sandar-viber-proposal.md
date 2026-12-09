@@ -10,7 +10,7 @@ Send as text, then `sandar-concept.jpg`. Signed ဟိန်းမင်းစ�
 
 SCLC အတွက် သီးသန့် ရေးဆွဲထားတဲ့ ဝဘ်ဆိုက် ဒီဇိုင်းတစ်ခုကို ဒီစာနဲ့အတူ ပို့လိုက်ပါတယ်။
 
-ဒီဇိုင်းထဲက အချက်အလက်တွေက SCLC ကိုယ်တိုင် ထုတ်ပြန်ထားတာတွေချည်းပါ။ ဖေ့စ်ဘွတ်ခ်မှာ လိုက်လာသူ ၂၄,၂၃၃၊ အကြံပြုချက် ၁၀၀% (၁၄ ဦး)၊ မန္တလေးနဲ့ ရန်ကုန် နှစ်ခန်း၊ ၆ လ Job Package — Basic to HSK 4၊ Regular Class နဲ့ အသက် ၆ နှစ်မှ ၁၃ နှစ် Young Learner Class ဆိုတာတွေပါ။ သင်တန်းဈေးနှုန်းကိုတော့ မရေးထားပါဘူး — "ဈေးနှုန်း မေးပါ" လို့ပဲ ထားပါတယ်။
+ဒီဇိုင်းထဲက အချက်အလက်တွေက SCLC ကိုယ်တိုင် ထုတ်ပြန်ထားတာတွေချည်းပါ။ မန္တလေး ဆိုင်ခွဲ — ၆၉ လမ်း၊ ၄၁ × ၄၂ လမ်းကြား၊ ၂၄,၂၃၃ like၊ အကြံပြုချက် ၁၀၀% (၁၄ ဦး)။ လားရှိုး ဆိုင်ခွဲ — Block 12၊ Thanlwan လမ်း။ ၆ လ Job Package — Basic to HSK 4 နဲ့ လက်မှတ် ပေးတဲ့ အကြောင်း။ ဈေးနှုန်းတွေကိုတော့ "ဈေးနှုန်း မေးပါ" လို့ပဲ ထားပါတယ်။
 
 ရှင်းရှင်းပြောရရင် ဒါက ဒီဇိုင်းပုံ တစ်ခုတည်းပါ။ အလုပ်လုပ်တဲ့ ဝဘ်ဆိုက် မဟုတ်သေးပါဘူး။ ပုံတွေကလည်း ဒီဇိုင်း ပြဖို့ ထည့်ထားတာပါ — SCLC ရဲ့ စာသင်ခန်း တကယ် မဟုတ်ပါဘူး။
 
@@ -38,14 +38,18 @@ sanhlaaung006@gmail.com
 
 ## Before you send
 
-- **I used `sanhlaaung006@gmail.com`** — that is the address on your GitHub commits, and your
-  own Gmail. I am *not* certain it is the one you want clients replying to. Check it, and if it
-  is wrong tell me the right one and I will fix every template at once.
-- The greeting says **ဆရာမ ဆန်းဒါ**. Her personal Facebook shows the founder is a woman teaching
-  at Sandar. If you are not certain who reads the inbox, drop the name and open with
-  မင်္ဂလာပါခင်ဗျာ။ instead — it is never wrong.
-- The Yangon campus address is **not** in the design. I could not verify a street address for it,
-  and a wrong address on a two-campus page is the fastest way to lose the sale.
+- Signature is **sanhlaaung006@gmail.com** — your sales address. Confirmed and used in every
+  template now.
+- The greeting is now **ဆရာမ ဆန်းဒါ**. Ma Sandar's page states plainly: "Lecturer and Founder at
+  Sandar Chinese Language Center". She is the person to write to. If you would rather be formal,
+  မင်္ဂလာပါ ဆရာမ ခင်ဗျာ။ also works.
+- **Write to the Mandalay page** (`sandarchinese150@gmail.com`, 09 40701 9944), not the Lashio one
+  (`sandarlaminlay150@gmail.com`, 09 40701 9933). They are separate businesses with separate
+  inboxes, and a proposal sent to the wrong one looks like a mass mailing.
+- **The design shows two campuses — Mandalay and Lashio — not Mandalay and Yangon.** That is
+  deliberate. Sandar posts about a "Yangon Campus", but no Yangon street address, phone or page
+  could be found. Lashio has a public page with a full address. So the two cards carry exactly
+  the two addresses that are attested, and the header simply lists all three cities.
 - No claim that the 6-month package guarantees a job. The design says it prepares you for work,
   which is what Sandar's own copy says.
 - Send text first, then `sandar-concept.jpg`. No Dropbox link.
