@@ -109,14 +109,14 @@ Myanmar tuition centres, an excellent scraping target.
 | Business | Signal | Contact | Website? | Angle |
 |---|---|---|---|---|
 | **GESC (Golden Education Sharing Center)**, Yangon | **10,000 students** in 2025 (up from 3,000 in 2023), ~90 teachers, 6 Yangon townships, partners with **500+ factories** | Yangon (Hlaingthaya) | none found | Explosive growth, 500 B2B partners, no owned channel. Pitch: B2B corporate-training portal + student enrolment system. |
-| **Bowen Chinese School**, Yangon | ~1,400 students, 4 branches (Yangon + Nay Pyi Taw), 100+ teachers | Yangon | none found | Multi-branch → needs branch locator + online enrolment. |
+| **Bowen Chinese School**, Yangon | ~1,400 students, 4 branches (Yangon + Nay Pyi Taw), 100+ teachers | Yangon | none found | Multi-branch, so it needs a branch locator and online enrolment. |
 | **Le Hua International Education Center** | First org permitted to run HSK at Yangon University (June 2025, 200 candidates) | Yangon | none found | News-worthy credibility, no site to capitalise on it. |
 | **CSCA Myanmar** | 670+ students guided, office in Yangon, phone +95 9 786482236, cscamyanmar@gmail.com | Yangon | **HAS** cscamyanmar.com | **Reverse lead** — already bought a site. Target for *upgrades*: student portal, application tracker, CRM. |
 
 **Demand proof for this segment** (use this in the pitch): China-language demand in Myanmar is
 growing **~23% per year** (Myanmar Ministry of Education, 2024). Factory workers can earn **2–3×
 their previous salary** after learning Chinese, per a GESC teacher quoted by Xinhua (Dec 2025).
-GESC alone grew 3,000 → 7,000 → 10,000 students in two years. This is a segment with **money,
+GESC alone grew from 3,000 to 7,000 to 10,000 students in two years. This is a segment with **money,
 urgency, and growth** — the three things you want in a client.
 
 ---
@@ -133,12 +133,12 @@ you can meet them in person, which closes deals in Myanmar far better than cold 
 | **Tokyo Car Showroom** | 125,358 likes | 116 St, bet. 67th & 68th, Mandalay · +95 9 950 100700 · tokyoautomm@gmail.com | tokyoautomyanmar.com exists (needs audit) | 94% recommend (80 reviews). Car inventory is the perfect CMS use case — filterable stock listing. |
 | **ကျော်ကြား Car ShowRoom** | 69,867 likes | Mandalay · +95 9 777 777765 · Kaunglinnsatt768mdy@gmail.com | **NONE** | 70K followers, posting cars daily, no searchable stock. Highest-value retail lead in Mandalay. |
 | **JAZZ AUTO Car Showroom** | 28,250 likes | 62-34-35, Mandalay · +95 9 210 0034 · jazzautomandalay@gmail.com · TG @jazzauto623435 | **NONE** | Already runs Telegram + TikTok. Digitally literate buyer — short sales cycle. |
-| **MK Myanmar – Jade & Jewellery** | **136,686 likes / 140K followers** | Yadanar Mall 2nd fl, No. B-130, 78th & 34th St, Mandalay · +95 9 777 398549 | **NONE** | Biggest jade retailer found. Sells to Chinese buyers → wants a **Chinese-language catalogue site**. Huge fit. |
-| **Myat Yadanar San Gold & Jewellery** | 107,949 likes / 108K followers | 34th St, 71×72, Mandalay · +95 9 982 969414 | **NONE** | Gold pricing changes daily → live gold-rate widget + catalogue is a killer feature. |
+| **MK Myanmar – Jade & Jewellery** | **136,686 likes / 140K followers** | Yadanar Mall 2nd fl, No. B-130, 78th & 34th St, Mandalay · +95 9 777 398549 | **NONE** | Biggest jade retailer found. Sells to Chinese buyers, so it wants a **Chinese-language catalogue site**. Huge fit. |
+| **Myat Yadanar San Gold & Jewellery** | 107,949 likes / 108K followers | 34th St, 71×72, Mandalay · +95 9 982 969414 | **NONE** | Gold pricing changes daily, so a live gold-rate widget + catalogue is a killer feature. |
 | **Golden JL Gems Shop** | 18,624 likes / 45K followers | Yadanarpon Super Center 2nd fl, Mandalay · +95 9 979 526070 · Jinlingems@gmail.com | **NONE** | Jade. Cross-border Chinese buyers. |
 | **Shwe Pyi Thit Agricultural Machinery** | 46,810 likes / 55K followers | 69(A) St, bet. 132nd & 133rd, Satmhu(1), Mandalay · +95 9 44272 1002 | **NONE** | Distributes nationwide. Needs dealer locator + product spec pages (Burmese + Chinese). |
 | **CHITA Agricultural Implements** | 5,458 likes | Mandalay · +95 9 200 3437 · chita.implements@gmail.com | **NONE** | Manufacturer. Product specs + warranty registration. |
-| **I V A L O N Garment Factory** | 14,270 likes | Mandalay | **NONE** | Export-oriented → needs an English B2B capability page for foreign buyers. |
+| **I V A L O N Garment Factory** | 14,270 likes | Mandalay | **NONE** | Export-oriented, so it needs an English B2B capability page for foreign buyers. |
 | **C2 Printing & Packaging** | 20,876 likes / 21K followers | 86th St, bet. 36th & 37th, Mandalay · +95 9 983 455550 | **NONE** | Quote-request form + portfolio gallery. |
 | **Bag box packaging Design Mandalay** | 13,524 likes / 14K followers | Mandalay · +95 9 777 904787 | **NONE** | Same play as above. |
 
@@ -153,13 +153,13 @@ you can meet them in person, which closes deals in Myanmar far better than cold 
 | **Enjoy Bakery** | 8,452 likes / 9.2K followers | 36th St & 89th St corner, Maha Aung Myay, Mandalay · +95 9 977 098601 | **NONE** | Birthday cake service. |
 | **ရွှေပြည့်လျှံ မုန့်တိုက် (Shwe Pyae Shan)** | 17,102 followers | 90th St, bet. 25th & 26th, Mandalay · +95 9 882 257770 · shwepyaeshan.bakery@gmail.com | **NONE** | **Wholesale** bakery — needs a B2B order portal, not a pretty site. Higher ticket. |
 | **Mandalay Restaurant (MDY Branch)** | 4,128 likes | 36th St bet. 77th & 78th, Mandalay · +95 9 200 3990 | **NONE** | Chinese + Thai. Menu site. |
-| **ပခုက္ကူ မြန်မာထမင်းဆိုင်** | 5,037 followers | 33rd St, 85×86, Mandalay · +95 9 40255 5252 | **NONE** | Local Burmese. Note: **actively hiring** (10 waiters) → growing business. |
+| **ပခုက္ကူ မြန်မာထမင်းဆိုင်** | 5,037 followers | 33rd St, 85×86, Mandalay · +95 9 40255 5252 | **NONE** | Local Burmese. Note: **actively hiring** (10 waiters), a growing business. |
 
 ### Construction, interiors & property (Mandalay)
 
 | Business | Followers | Contact | Website? | Angle |
 |---|---|---|---|---|
-| **YOO HTET Design & Construction Co., Ltd** | 8,190 likes / 8.8K | 62nd St, bet. 112th & 112(A), Chan Mya Thar Zi, Mandalay · +95 9 966 651744 | **NONE** (has YouTube + TikTok) | Video producer already → embed project videos. |
+| **YOO HTET Design & Construction Co., Ltd** | 8,190 likes / 8.8K | 62nd St, bet. 112th & 112(A), Chan Mya Thar Zi, Mandalay · +95 9 966 651744 | **NONE** (has YouTube + TikTok) | Already a video producer, so embed its project videos. |
 | **PI Construction & Decoration** | 4,648 likes / 5.1K | Myo Oo St(5), Patheingyi, Mandalay · +95 9 797 778842 | piconstruction.net (needs audit) | Has a domain — upgrade lead. |
 | **Zaw G Design & Construction** | 5,365 likes / 9.6K | 61st St bet. 41st & 42nd, Mahar Aung Myay, Mandalay · +95 9 976 916333 | zawgconstruction.com (needs audit) | Two domains. Upgrade lead. |
 | **Unity Construction Group** | **1 like** | 110th St bet. 51st & 52nd, Mandalay · +95 9 787 755442 | **NONE** | Tiny — skip, or use as a cheap template demo. |
@@ -168,15 +168,15 @@ you can meet them in person, which closes deals in Myanmar far better than cold 
 
 | Business | Followers | Contact | Website? | Angle |
 |---|---|---|---|---|
-| **UNITY Private School – Mandalay** | **40,767 likes** | Mandalay (KG/Y1 → G11/Y12) | **NONE** | 40K followers, full K-12 school, **no website**. Online admission form is an obvious, high-value sell. |
+| **UNITY Private School – Mandalay** | **40,767 likes** | Mandalay (KG to Grade 12) | **NONE** | 40K followers, full K-12 school, **no website**. Online admission form is an obvious, high-value sell. |
 | **Yangon International School, Mandalay** | 13,336 followers | MA-42, Ye Mon Taung Qtr, Mahar Aung Myay, Mandalay · +95 9 777 603000 · admission.mdy@yis.edu.mm | yismyanmar.com exists | Has a site — audit for speed/mobile (likely slow). |
 | **Sovereign Myanmar Pre-School** | 7,569 likes / 7.9K | 67th St bet. 104th & 105th, Mandalay · +95 9 201 0211 | **NONE** | **Moved from Facebook to Telegram** (Jan 2025) — actively migrating channels. Perfect moment to sell "own your presence." |
-| **First Prize Private School & First Smile Pre School** | 4,372 likes / 5.3K | 48th St × Khaing Shwe War (School II); 52×53 Aung San St (I), Mandalay · +95 9 42831 7546 | **NONE** | Two campuses → needs campus pages + enrolment. |
+| **First Prize Private School & First Smile Pre School** | 4,372 likes / 5.3K | 48th St × Khaing Shwe War (School II); 52×53 Aung San St (I), Mandalay · +95 9 42831 7546 | **NONE** | Two campuses, so it needs campus pages and enrolment. |
 | **MISY Mandalay** | n/a | No. 23, 48th St, Chan Mya Thar Si, Mandalay | mandalay.misy.edu.mm exists | Has Cambridge-branded site. Not a lead. |
 | **Duwun Specialist Clinic & Diagnostic Centre** | 45,253 likes | No. 73, 28th St bet. 73rd & 74th, Chan Aye Thar Zan, Mandalay · +95 9 988 181818 | duwunhealthcare.com exists | 45K followers, 90% recommend. Upgrade lead — add specialist booking. |
 | **Mandalar Dental Center** | 3,443 followers | 33rd St bet. 68th & 69th, Mandalay · +95 9 943 080 099 | mandalarhospital.com (parent site only) | **Sub-brand with no page of its own.** Sell a dedicated dental microsite + appointment booking. |
 | **Lin Latt Kyal Dental Clinic** | 11,309 likes | 63B St, 40th × 40B, Mandalay · +95 9 956 973730 · thandarmay371@gmail.com | **NONE** | Cosmetic dentist posting before/after results. Reviews: 11K followers, 1 review. Easy win. |
-| **FUJIYAMA Dental Implant Clinic** | 3,516 likes / 3.6K | 75th St bet. 35th & 36th, Mandalay · +95 9 889 588805 · fujiyamadic@gmail.com | **NONE** | High-ticket implant work (Japan-trained dentist) → high LTV client. |
+| **FUJIYAMA Dental Implant Clinic** | 3,516 likes / 3.6K | 75th St bet. 35th & 36th, Mandalay · +95 9 889 588805 · fujiyamadic@gmail.com | **NONE** | High-ticket implant work from a Japan-trained dentist, so a high-LTV client. |
 | **Lashio MINI Dental clinic** | 1,422 likes / 1.6K | 77th St, 29×30, Mandalay · +95 9 260 040 068 | **NONE** | 13 years operating. |
 | **ပြုံးပိုင်ရှင် သွားနှင့်ခံတွင်းဆေးခန်း** | 846 likes | Pyin Oo Lwin Rd, Mandalay · +95 9 798 658530 · dr.htetpaingmyint@gmail.com | **NONE** | Small clinic. Low budget. |
 
@@ -191,7 +191,7 @@ Mandalay case studies to show.
 
 | Business | Followers | Contact | Website? | Notes |
 |---|---|---|---|---|
-| **Confidence Japanese Language Centre** | 82,950 likes / **134K followers** | Myaynigone Plaza 2nd fl, Bagaya St, Sanchaung, Yangon · +95 9 45034 6166 | **NONE** | 134K followers, zero website, strong 22-review reputation. **Tier-C #1 priority.** Japanese-language → same product logic as your Chinese app. |
+| **Confidence Japanese Language Centre** | 82,950 likes / **134K followers** | Myaynigone Plaza 2nd fl, Bagaya St, Sanchaung, Yangon · +95 9 45034 6166 | **NONE** | 134K followers, zero website, strong 22-review reputation. **Tier-C #1 priority.** Japanese-language, so the same product logic as your Chinese app. |
 | **OsakaCity Japanese Language Center** | 64,409 likes / 94K followers | Yangon · +95 9 42112 2300 | **NONE** | 94K followers, online + in-person classes. |
 | **Shizuoka Japanese Language Center** | 61,018 likes / 110K followers | No.52-B Insein Rd, Kamayut, Yangon · +95 9 252 393 107 | shizuoka-jlc.com exists | 110K followers. Has a site — audit/redesign lead. |
 | **JKT Japanese Language School** | 32,507 likes / 40K followers | No.86(B) 3rd fl, Shin Saw Pu Rd, Sanchaung, Yangon · +95 9 770 411708 | jktmyanmarint.com exists | Has site — upgrade lead (class schedule + JLPT results lookup). |
@@ -347,6 +347,23 @@ The searches used here are repeatable. These are the highest-yield sources:
    opportunity in Yangon.
 10. **Rainbow Nail Beauty Studio** — 41K followers, publicly posts that they are **booked out every
     day**. Booking system = instantly measurable revenue.
+
+---
+
+## Outreach assets
+
+The first pitch asset is built: **`preview/family-concept.jpg`**, a family-facing homepage concept
+for CSK Chinese Language Centre. It is trilingual — Burmese headlines with English and Chinese
+throughout — because CSK teaches in all three, and because the parents who choose a language
+school for their children read Burmese first.
+
+The copy is limited to facts CSK publishes itself: founded 2003, HSK 1–6, 92% recommend from 324
+reviews, the 180,000 MMK HSK 2–3 speaking class, their phone and email. Everything else reads
+"On request" rather than guessing a number. The image is labelled *"Design concept, not a live
+site"* so it can never be mistaken for something that already exists.
+
+It is rendered as SVG rather than with ImageMagick, because ImageMagick has no complex-script
+shaping and breaks every Burmese cluster. See `preview/renderer/README.md`.
 
 ---
 

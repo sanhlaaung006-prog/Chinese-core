@@ -9,6 +9,8 @@ with a focus on Mandalay and Yangon.
 |---|---|
 | **`leads.html`** | Interactive, filterable lead tracker. 63 leads, searchable by city, sector, and website gap. Click-to-call and "called" state (saved locally). Mobile-first, single file, ~30 KB. |
 | **`myanmar-leads.md`** | The full research write-up: the market thesis, pricing benchmarks, all leads grouped by tier with contact details and a pitch angle each, a repeatable lead-sourcing process, and delivery notes. |
+| **`preview/family-concept.jpg`** | A family-facing homepage design concept prepared for **CSK Chinese Language Centre**, the flagship lead. Trilingual (Burmese, English, Chinese), 1440×1800. Labelled a design concept, not a live site. |
+| **`preview/renderer/`** | The renderer that produces that image — HarfBuzz shaping into SVG, rasterised with sharp. Needed because ImageMagick cannot shape Burmese script correctly. |
 
 ## The finding in one paragraph
 
