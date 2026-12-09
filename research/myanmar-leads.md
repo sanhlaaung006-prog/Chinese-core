@@ -409,6 +409,15 @@ name a Yangon campus.
 Also left out: any claim that the 6-month package guarantees a job. Their copy says it prepares
 you for the workplace, so the page says the same.
 
+**The follow hook.** A section called `တစ်နေ့ တစ်လုံး` — one character a day — built around a
+田字格 practice grid, the box Myanmar children use to learn a character. It shows 学 (xué, to
+learn), its pinyin, its stroke count, and a Follow button to `@sandarchineseschool`.
+
+The reasoning: a follower is not won by a "follow us" button, it is won by a reason to come back
+tomorrow. A daily character is that reason, it costs the school nothing to run because they
+already post lessons daily, and it turns their existing content habit into a product on their own
+site instead of Facebook's.
+
 
 
 ---

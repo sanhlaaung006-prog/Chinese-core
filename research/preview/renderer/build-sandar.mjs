@@ -7,7 +7,7 @@ const EN4=`${F}/fonts-inter400.ttf`, EN5=`${F}/fonts-inter500.ttf`, EN6=`${F}/fo
 const MM4=`${F}/fonts-padauk400.ttf`, MM7=`${F}/fonts-padauk700.ttf`;
 const CN4=`${F}/fonts-noto-sans-sc-sc-400-normal.ttf`, CN7=`${F}/fonts-noto-sans-sc-sc-700-normal.ttf`;
 
-const W=1440, H=2500;
+const W=1440, H=2780;
 // Deep ink blue against warm sand. Rust carries the twenty-month ladder.
 // Cooler and more institutional than Chel, because Sandar sells careers, not lessons.
 const BG='#f6f1e8', INK='#14263b', BODY='#4a5a6b', RULE='#d8cebd',
@@ -128,6 +128,43 @@ K.forEach(([h,d,tag],i)=>{const kx=64+i*664;
   micro(tag,kx,y+96,MUTED);});
 y+=140;
 
+
+// ---- daily character: the follow hook -----------------------------------------
+// A 田字格 practice grid, the same one every Myanmar child uses to learn a
+// character. Give people one character a day and they have a reason to follow.
+// Precise geometry means it needs no effects to look deliberate.
+y += 24;
+micro('05 — ONE CHARACTER A DAY',64,y,RUST);
+const GX=64, GY=y+34, GS=232;
+svg+=`<rect x="${GX}" y="${GY}" width="${GS}" height="${GS}" fill="none" stroke="${INK}" stroke-width="1.5"/>`;
+svg+=`<line x1="${GX}" y1="${GY+GS/2}" x2="${GX+GS}" y2="${GY+GS/2}" stroke="${RULE}" stroke-width="1" stroke-dasharray="4 5"/>`;
+svg+=`<line x1="${GX+GS/2}" y1="${GY}" x2="${GX+GS/2}" y2="${GY+GS}" stroke="${RULE}" stroke-width="1" stroke-dasharray="4 5"/>`;
+T('学',CN7,132,GX+46,GY+160,INK);
+micro('田字格',GX+4,GY+GS+18,MUTED);
+micro('TIANZIGE',GX+GS-72,GY+GS+18,MUTED);
+
+const DX=344;
+T('တစ်နေ့ တစ်လုံး',MM7,30,DX,GY+48,INK);
+T('xué',EN5,15,DX,GY+80,BRASS);
+T('သင်ယူခြင်း · လေ့လာခြင်း',MM4,13,DX,GY+104,BODY);
+micro('HSK 1 · 8 STROKES · 学',DX,GY+128,MUTED);
+rule(DX,GY+150,DX+430,RULE);
+T('နေ့စဉ် တစ်လုံး တင်ပါတယ်။ ဖေ့စ်ဘွတ်ခ်နဲ့ TikTok မှာ လိုက်ကြည့်ရင်',MM4,12.5,DX,GY+178,BODY);
+T('မနေ့တနေ့ သင့်ဝေါဟာရ တစ်လုံး တိုးလာပါမယ်။',MM4,12.5,DX,GY+198,BODY);
+svg+=`<rect x="${DX}" y="${GY+214}" width="132" height="30" fill="${RUST}"/>`;
+T('Follow',EN6,11.5,DX+22,GY+234,'#fff');
+micro('@sandarchineseschool',DX+148,GY+234,MUTED);
+
+// proof, not decoration: the two numbers that make a follow safe
+const proof=[['24,233','Facebook like'],['30K','followers'],['100%','Mandalay recommend']];
+const PW=440;
+proof.forEach(([v,l],i)=>{const px=880+i*(PW/3);
+  T(v,EN6,22,px,GY+34,INK); micro(l.toUpperCase(),px,GY+56,MUTED);});
+rule(880,GY+82,880+PW,INK);
+T('ဖေ့စ်ဘွတ်ခ်နဲ့ TikTok မှာ နေ့စဉ် တင်ပါတယ်',MM4,11.5,880,GY+112,BODY);
+
+y = GY + GS + 46;
+
 // ---- street band ----
 img(PH[2],0,y,W,260);
 rule(0,y,W,INK);
@@ -137,7 +174,7 @@ micro('PHOTOGRAPH IS ILLUSTRATIVE',1100,y+288,MUTED);
 // ---- closing ----
 y+=334;
 svg+=`<rect x="0" y="${y}" width="${W}" height="330" fill="${DARK}"/>`;
-micro('05 — ENROL',64,y+50,BRASS);
+micro('06 — ENROL',64,y+50,BRASS);
 T('ဘယ်အတန်း ဝင်ရမလဲ ဆွေးနွေးရအောင်',MM7,29,64,y+104,'#f2e8d8');
 T('အခမဲ့ အဆင့် စစ်ဆေးပေးပါတယ်။ ဈေးနှုန်းနဲ့ အချိန်ဇယားကို ဖုန်းမှာ ပြောပါမယ်။',MM4,12.5,64,y+136,'#a99a86');
 rule(64,y+176,W-64,'#2c3a4a');
