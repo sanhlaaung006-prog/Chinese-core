@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myanmar Digital Services — Lead Tracker</title>
+<style>
+  :root{
+    --bg:#0b0d0e; --panel:#14181b; --panel2:#1a1f23; --line:#242b30;
+    --neon:#9eff00; --txt:#fff; --muted:#828b93; --amber:#ffb020; --red:#ff5c5c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Padauk",sans-serif;
+    font-size:15px;line-height:1.5;
+  }
+  header{padding:26px 18px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:22px;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:13px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;flex:1;min-width:110px}
+  .stat b{display:block;font-size:20px;color:var(--neon);font-variant-numeric:tabular-nums}
+  .stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+
+  .controls{position:sticky;top:0;z-index:20;background:rgba(11,13,14,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px}
+  .controls .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input,select{
+    background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+    padding:9px 12px;border-radius:8px;font-size:14px;font-family:inherit;
+  }
+  input:focus,select:focus{outline:none;border-color:var(--neon)}
+  input[type=search]{flex:1;min-width:170px}
+  .chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+    padding:8px 13px;border-radius:20px;font-size:13px;cursor:pointer;font-weight:600;
+    white-space:nowrap;font-family:inherit}
+  .chip.on{background:#1e2b12;border-color:var(--neon);color:var(--neon)}
+
+  main{padding:16px 18px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:16px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;
+    display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:#3a464e}
+  .card.prio{border-left:3px solid var(--neon)}
+  .card.prio:hover{border-color:var(--neon)}
+  .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .name{font-size:16px;font-weight:700;line-height:1.3}
+  .rank{background:#1e2b12;color:var(--neon);font-size:11px;font-weight:800;
+    padding:3px 8px;border-radius:6px;flex-shrink:0;font-variant-numeric:tabular-nums}
+  .meta{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;padding:3px 8px;border-radius:6px;background:var(--panel2);
+    color:var(--muted);border:1px solid var(--line);font-weight:600}
+  .tag.city{color:#9ecbff;border-color:#22374a;background:#101c26}
+  .fb{color:#8ab4f8;font-weight:700}
+  .gap{color:var(--red);font-weight:700;font-size:12px}
+  .has{color:var(--muted);font-size:12px}
+  .row{font-size:13px;color:var(--muted)}
+  .row b{color:#c9d1d7;font-weight:600}
+  .angle{font-size:13px;color:#c9d1d7;background:var(--panel2);border-radius:8px;
+    padding:9px 11px;border-left:2px solid #33414a}
+  .acts{display:flex;gap:7px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+  .acts a,.acts button{
+    flex:1;min-width:88px;text-align:center;padding:8px 10px;border-radius:8px;
+    font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);
+    background:var(--panel2);color:var(--txt);cursor:pointer;font-family:inherit;
+  }
+  .acts a:hover,.acts button:hover{border-color:var(--neon);color:var(--neon)}
+  .acts .wa{background:#1e2b12;color:var(--neon);border-color:#33501a}
+
+  .empty{text-align:center;color:var(--muted);padding:70px 20px;font-size:14px}
+  footer{color:#586268;font-size:12px;padding:0 18px 50px;max-width:1180px;margin:0 auto}
+  footer code{background:var(--panel2);padding:1px 5px;border-radius:4px;color:#9aa5ad}
+
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:19px}
+    .stat{padding:8px 11px}
+    .stat b{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Myanmar Digital Services — Lead Tracker</h1>
+    <div class="sub">Real businesses with active Facebook pages and no owned website · Mandalay &amp; Yangon · Dec 2026</div>
+    <div class="stats">
+      <div class="stat"><b id="sLeads">0</b><span>Leads</span></div>
+      <div class="stat"><b id="sNoWeb">0</b><span>No website</span></div>
+      <div class="stat"><b id="sReach">0</b><span>Total followers</span></div>
+      <div class="stat"><b id="sCalls">0</b><span>Marked called</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <input type="search" id="q" placeholder="Search business, sector, area…">
+    <select id="city">
+      <option value="">All cities</option>
+      <option>Mandalay</option>
+      <option>Yangon</option>
+      <option>National</option>
+    </select>
+    <select id="sort">
+      <option value="prio">Sort: priority</option>
+      <option value="followers">Sort: followers</option>
+      <option value="name">Sort: A–Z</option>
+    </select>
+    <button class="chip on" data-f="all">All</button>
+    <button class="chip" data-f="noweb">Has no website</button>
+    <button class="chip" data-f="china">China-linked</button>
+    <button class="chip" data-f="visited">Called</button>
+  </div>
+</div>
+
+<main><div class="wrap"><div class="grid" id="grid"></div></div></main>
+
+<footer>
+  <p><b>How to use:</b> click the green chip filters to narrow. "Called" state is saved in this
+  browser only. Always re-verify that a lead still has no website before pitching it.</p>
+  <p>Full research document, pricing benchmarks, pitch scripts and lead-sourcing process:
+  <code>research/myanmar-leads.md</code></p>
+</footer>
+
+<script>
+const LEADS = [
+  // ---------- Priority 1-10: first calls ----------
+  {n:"CSK Chinese Language Centre", city:"Mandalay", cat:"Chinese language", fb:119891, web:null, prio:1, china:true,
+   phone:"+959778882114", email:"chinesecsk@gmail.com", area:"Yay Ni Canal St, Mahar Aung Myay",
+   angle:"Since 2003. 92% recommend (324 reviews). Its directory listing uses its Facebook URL as its website. Pitch: site + white-labelled HSK practice app + enrolment form."},
+
+  {n:"Chel Chinese Class", city:"Mandalay", cat:"Chinese language", fb:24217, web:null, prio:2, china:true,
+   phone:"+959799280485", email:"chelauthor@gmail.com", area:"68B, 111×112 St",
+   angle:"Posts daily teaching content — already creating content with nowhere permanent to put it. 100% recommend (17 reviews)."},
+
+  {n:"Sandar Chinese Language Center", city:"Mandalay", cat:"Chinese language", fb:24233, web:null, prio:3, china:true,
+   phone:"+959407019944", email:"sandarchinese150@gmail.com", area:"69th St, bet. 41st & 42nd",
+   angle:"30K followers. Serves university students and adults. 100% recommend (14 reviews). No domain."},
+
+  {n:"UNITY Private School – Mandalay", city:"Mandalay", cat:"Private school", fb:40767, web:null, prio:4, china:false,
+   phone:"", email:"", area:"Mandalay (KG/Year-1 → Grade-11/Year-12)",
+   angle:"40K followers, full K-12 school, no website. Online admission form + fee schedule is an easy ROI story for parents."},
+
+  {n:"MK Myanmar – Jade & Jewellery", city:"Mandalay", cat:"Jade / jewellery", fb:136686, web:null, prio:5, china:true,
+   phone:"+959777398549", email:"kmin66149@gmail.com", area:"Yadanar Mall 2F, No.B-130, 78th & 34th",
+   angle:"Largest jade retailer found — 140K followers, no site. Sells to Chinese buyers: a Chinese-language catalogue site is a direct sales channel."},
+
+  {n:"ကျော်ကြား Car ShowRoom", city:"Mandalay", cat:"Car showroom", fb:69867, web:null, prio:6, china:false,
+   phone:"+959777777765", email:"Kaunglinnsatt768mdy@gmail.com", area:"Mandalay",
+   angle:"70K followers, posts cars daily, no searchable stock. Inventory CMS + price/finance filters is the obvious product."},
+
+  {n:"77 Cakes Mandalay", city:"Mandalay", cat:"Bakery", fb:41435, web:null, prio:7, china:false,
+   phone:"+959779797708", email:"77cakesmdy@gmail.com", area:"73rd St, bet. 34th & 35th",
+   angle:"41K followers, orders taken entirely by DM. Occasion reminders + order form. Cheap build, fast visible win."},
+
+  {n:"BOSS Express", city:"Yangon", cat:"Bus / transport", fb:119994, web:null, prio:8, china:false,
+   phone:"", email:"", area:"Yangon ↔ Mandalay VIP coach",
+   angle:"120K followers, no website, no online booking. Rival Shwe Mandalar Express already sells seats online at 52,000 MMK. Sharpest 'you lose money today' pitch here."},
+
+  {n:"Confidence Japanese Language Centre", city:"Yangon", cat:"Japanese language", fb:82950, web:null, prio:9, china:false,
+   phone:"+959450346166", email:"", area:"Myaynigone Plaza 2F, Bagaya St, Sanchaung",
+   angle:"134K followers, zero website, 100% recommend (22 reviews). Biggest education opportunity in Yangon. Same app logic as the Chinese centres."},
+
+  {n:"Rainbow Nail Beauty Studio", city:"Yangon", cat:"Beauty / salon", fb:19662, web:null, prio:10, china:false,
+   phone:"+959766766669", email:"", area:"Thiri Myaing St, Hlaing",
+   angle:"41K followers and publicly posts '#booked out every day' — they turn demand away. A booking system is measurable revenue."},
+
+  // ---------- Education & language ----------
+  {n:"OsakaCity Japanese Language Center", city:"Yangon", cat:"Japanese language", fb:64409, web:null, prio:11, china:false,
+   phone:"+959421122300", email:"osakacity.jplanguagecenter@gmail.com", area:"Yangon",
+   angle:"94K followers. Online + in-person classes. No domain — needs class schedule + enrolment + level test."},
+
+  {n:"Shizuoka Japanese Language Center", city:"Yangon", cat:"Japanese language", fb:61018, web:"shizuoka-jlc.com", prio:30, china:false,
+   phone:"+959252393107", email:"shizuoka2108@gmail.com", area:"No.52-B Insein Rd, Kamayut",
+   angle:"110K followers, site exists. Upgrade lead: speed audit, mobile, JLPT result lookup, office-hours class booking."},
+
+  {n:"JKT Japanese Language School", city:"Yangon", cat:"Japanese language", fb:32507, web:"jktmyanmarint.com", prio:31, china:false,
+   phone:"+959770411708", email:"jkt.mm.int@gmail.com", area:"No.86(B) 3F, Shin Saw Pu Rd, Sanchaung",
+   angle:"40K followers, 100% recommend (19). Site exists — upsell class schedule + JLPT results + online payment."},
+
+  {n:"SJLC Japanese Language Center 2", city:"Yangon", cat:"Japanese language", fb:669, web:null, prio:44, china:false,
+   phone:"+959404405005", email:"sjlcjapaneselanguagecenter@gmail.com", area:"No.76 Ayeyarwaddy St, Alone (+ Myeik)",
+   angle:"New branch network. Small budget but fast yes, good portfolio filler for the education vertical."},
+
+  {n:"GESC (Golden Education Sharing Center)", city:"Yangon", cat:"Chinese language", fb:0, web:null, prio:12, china:true,
+   phone:"", email:"", area:"Hlaingthaya + 6 townships, Yangon",
+   angle:"10,000 students in 2025 (3,000 in 2023). ~90 teachers. Partners with 500+ factories. Needs a B2B corporate-training portal + student system."},
+
+  {n:"Bowen Chinese School", city:"Yangon", cat:"Chinese language", fb:0, web:null, prio:13, china:true,
+   phone:"", email:"", area:"4 branches: Yangon + Nay Pyi Taw",
+   angle:"~1,400 students, 100+ teachers, multi-branch. Branch locator + online enrolment. Has resources, no owned channel found."},
+
+  {n:"Le Hua International Education Center", city:"Yangon", cat:"HSK / exams", fb:0, web:null, prio:14, china:true,
+   phone:"", email:"", area:"Yangon",
+   angle:"First org permitted to run HSK at Yangon University (June 2025, 200 candidates). Strong credibility, no site to capitalise on it."},
+
+  {n:"CSCA Myanmar", city:"Yangon", cat:"Study in China", fb:0, web:"cscamyanmar.com", prio:32, china:true,
+   phone:"+959786482236", email:"cscamyanmar@gmail.com", area:"Yangon (address on appointment)",
+   angle:"AlREADY has a site. Target for upgrades: student application tracker, document checklist portal, CRM. 670+ students guided."},
+
+  {n:"CAAUP (Myanmar Study Abroad)", city:"Yangon", cat:"Study abroad", fb:13349, web:"myanmarstudyabroad.org", prio:33, china:false,
+   phone:"+959799982148", email:"info@myanmarstudyabroad.org", area:"Yangon",
+   angle:"18K followers, site is dated (2021 copyright, template footer). Redesign lead with scholarship database + application flow."},
+
+  {n:"Goal Chinese Language Center", city:"Mandalay", cat:"Chinese language", fb:3745, web:null, prio:22, china:true,
+   phone:"+959401420240", email:"", area:"Mandalay",
+   angle:"Mid-size, active daily. Good second-wave Mandalay lead once CSK is a case study."},
+
+  {n:"PCLC Chinese Language Centre", city:"Mandalay", cat:"Chinese language", fb:130, web:null, prio:45, china:true,
+   phone:"+959970633119", email:"", area:"Mandalay (Telegram @pclc03)",
+   angle:"New and small. Low budget — use as a free/cheap template demo to prove the sector, then show CSK."},
+
+  {n:"First Prize Private School & First Smile Pre School", city:"Mandalay", cat:"Private school", fb:4372, web:null, prio:35, china:false,
+   phone:"+959428317546", email:"", area:"48th St × Khaing Shwe War (II); 52×53 Aung San (I)",
+   angle:"Two campuses, no website. Campus pages + enrolment form + fee info."},
+
+  {n:"Sovereign Myanmar Pre-School", city:"Mandalay", cat:"Pre-school", fb:7569, web:null, prio:36, china:false,
+   phone:"+9592010211", email:"", area:"67th St, bet. 104th & 105th",
+   angle:"Announced in Jan 2025 it is moving off Facebook onto a Telegram channel — actively migrating channels. Perfect moment: 'own your presence, don't rent it.'"},
+
+  {n:"Yangon International School, Mandalay", city:"Mandalay", cat:"International school", fb:13336, web:"yismyanmar.com", prio:37, china:false,
+   phone:"+959777603000", email:"admission.mdy@yis.edu.mm", area:"MA-42, Ye Mon Taung Qtr, Mahar Aung Myay",
+   angle:"Site exists. Audit for mobile speed and Burmese language support; admissions funnel review."},
+
+  // ---------- Healthcare ----------
+  {n:"Shwe Min Medical Laboratory & Clinic", city:"Yangon", cat:"Clinic / lab", fb:17793, web:null, prio:15, china:false,
+   phone:"+959795555443", email:"shweminlab2018@gmail.com", area:"Thingangyun · Hlaing · Sanchaung",
+   angle:"THREE branches, no website. Branch locator + test price list + appointment booking. Very clear scope."},
+
+  {n:"Lin Latt Kyal Dental Clinic", city:"Mandalay", cat:"Dental", fb:11309, web:null, prio:23, china:false,
+   phone:"+959956973730", email:"thandarmay371@gmail.com", area:"63B St, 40th × 40B",
+   angle:"Cosmetic dentist posting before/after results. Booking + service pricing + patient testimonials."},
+
+  {n:"FUJIYAMA Dental Implant Clinic", city:"Mandalay", cat:"Dental", fb:3516, web:null, prio:24, china:false,
+   phone:"+959889588805", email:"fujiyamadic@gmail.com", area:"75th St, bet. 35th & 36th",
+   angle:"High-ticket implants, Japan-trained dentist, 7 years operating. Small following but high patient value — qualify on ticket size, not followers."},
+
+  {n:"Mandalar Dental Center", city:"Mandalay", cat:"Dental", fb:3443, web:"mandalarhospital.com", prio:38, china:false,
+   phone:"+959943080099", email:"info@mandalarhospitals.com", area:"33rd St, bet. 68th & 69th",
+   angle:"Sub-brand of Mandalar Hospital with no page of its own. Sell a dedicated dental microsite + appointment booking."},
+
+  {n:"Duwun Specialist Clinic & Diagnostic Centre", city:"Mandalay", cat:"Clinic", fb:45253, web:"duwunhealthcare.com", prio:39, china:false,
+   phone:"+959988181818", email:"duwunhealthcare2024@gmail.com", area:"No.73, 28th St bet. 73rd & 74th",
+   angle:"45K followers, 90% recommend. Site exists — add specialist directory + online booking + lab result access."},
+
+  {n:"SML Medical & Diagnostic Centre", city:"Yangon", cat:"Clinic / lab", fb:69184, web:"sml-healthcare.com", prio:40, china:false,
+   phone:"+959780162447", email:"", area:"Dagon Tower, Kabar Aye Pagoda Rd, Bahan",
+   angle:"73K followers. Patient portal, home-collection booking, package pricing pages."},
+
+  {n:"Lashio MINI Dental clinic", city:"Mandalay", cat:"Dental", fb:1422, web:null, prio:46, china:false,
+   phone:"+959260040068", email:"", area:"77th St, 29×30, Mandalay",
+   angle:"13 years operating, active content. Small budget — bundle with Lin Latt Kyal as a dental package."},
+
+  // ---------- Retail / trade ----------
+  {n:"Myat Yadanar San Gold & Jewellery", city:"Mandalay", cat:"Gold / jewellery", fb:107949, web:null, prio:16, china:true,
+   phone:"+959982969414", email:"", area:"34th St, 71×72, Mandalay",
+   angle:"108K followers. Gold prices move daily → live gold-rate widget + catalogue + WhatsApp/WeChat ordering. Strong China-trade fit."},
+
+  {n:"Tokyo Car Showroom", city:"Mandalay", cat:"Car showroom", fb:125358, web:"tokyoautomyanmar.com", prio:41, china:false,
+   phone:"+959950100700", email:"tokyoautomm@gmail.com", area:"116 St, bet. 67th & 68th",
+   angle:"125K followers, 94% recommend (80). Site exists — audit speed, add inventory search + finance calculator."},
+
+  {n:"JAZZ AUTO Car Showroom", city:"Mandalay", cat:"Car showroom", fb:28250, web:null, prio:25, china:false,
+   phone:"+9592100034", email:"jazzautomandalay@gmail.com", area:"62-34-35, Mandalay (TG @jazzauto623435)",
+   angle:"Already runs Telegram + TikTok — digitally literate buyer, short sales cycle. Inventory site with stock status."},
+
+  {n:"Century Auto Mart", city:"Mandalay", cat:"Car dealership", fb:95768, web:"centurymandalay.com", prio:42, china:false,
+   phone:"+959777678678", email:"sales@centurymandalay.net", area:"Mandalay · Yangon · Naypyidaw · Magway",
+   angle:"Multi-city dealer, 95K followers, has site. Upsell: per-city inventory, service booking, parts catalogue."},
+
+  {n:"Shwe Pyi Thit Agricultural Machinery", city:"Mandalay", cat:"Agricultural machinery", fb:46810, web:null, prio:17, china:true,
+   phone:"+959442721002", email:"shwepyithit.mdy1990@gmail.com", area:"69(A) St, bet. 132nd & 133rd, Satmhu(1)",
+   angle:"55K followers, distributes nationwide. Dealer locator + product spec pages in Burmese and Chinese + spare-parts enquiry."},
+
+  {n:"CHITA Agricultural Implements", city:"Mandalay", cat:"Agricultural machinery", fb:5458, web:null, prio:26, china:false,
+   phone:"+9592003437", email:"chita.implements@gmail.com", area:"Mandalay",
+   angle:"Manufacturer. Product specs, warranty registration, dealer enquiries. Higher B2B value than a retail shop."},
+
+  {n:"I V A L O N Garment Factory", city:"Mandalay", cat:"Garment / export", fb:14270, web:null, prio:27, china:false,
+   phone:"", email:"", area:"Mandalay",
+   angle:"Export-oriented but no English B2B capability page. Foreign buyers check for a website before starting a conversation."},
+
+  {n:"C2 Printing & Packaging", city:"Mandalay", cat:"Printing / packaging", fb:20876, web:null, prio:28, china:false,
+   phone:"+959983455550", email:"sthu899@gmail.com", area:"86th St, bet. 36th & 37th",
+   angle:"21K followers, no site. Quote-request form + portfolio gallery + artwork upload."},
+
+  {n:"Bag box packaging Design Mandalay", city:"Mandalay", cat:"Printing / packaging", fb:13524, web:null, prio:47, china:false,
+   phone:"+959777904787", email:"bagboxpackagingdesignmandalay@gmail.com", area:"Mandalay",
+   angle:"14K followers. Same play as C2 — could bundle both into one shared case study."},
+
+  {n:"Golden JL Gems Shop", city:"Mandalay", cat:"Jade / jewellery", fb:18624, web:null, prio:29, china:true,
+   phone:"+959979526070", email:"Jinlingems@gmail.com", area:"Yadanarpon Super Center 2F, Mandalay",
+   angle:"45K followers. Cross-border Chinese buyers. Catalogue site with WeChat/WhatsApp + live availability."},
+
+  {n:"ESTAMP MYANMAR Real Estate Agency", city:"Yangon", cat:"Real estate", fb:504943, web:"estatemyanmar.com.mm", prio:18, china:false,
+   phone:"+9595006267", email:"sales@estatemyanmar.com.mm", area:"Level 4, No.30 Zagawar St, Pyay Rd, Dagon",
+   angle:"Half a million followers — the largest audience in this dataset. Highest-ticket rebuild/portal opportunity. 90% recommend (431 reviews)."},
+
+  {n:"MF Real Estate", city:"Yangon", cat:"Real estate", fb:62211, web:null, prio:19, china:false,
+   phone:"+9514705656", email:"myanmarfirstrealestate@gmail.com", area:"Level 3, 85 Dhammazedi Rd, Sanchaung",
+   angle:"65K followers, NO website — posts listings daily where they vanish in days. Listing portal + agent CRM."},
+
+  {n:"Property in Myanmar", city:"Yangon", cat:"Real estate", fb:47985, web:"propertyinmyanmar.com", prio:43, china:false,
+   phone:"+959887688367", email:"sales@propertyinmyanmar.com", area:"40 Dhamika Waddy St, Yangon",
+   angle:"47K followers. Site exists — audit for speed and Burmese bilingual listing filters."},
+
+  {n:"Angel Real Estate Service", city:"Yangon", cat:"Real estate", fb:28149, web:"angelrealtorygn.com", prio:48, china:false,
+   phone:"+959792444317", email:"angelrealestate2010@gmail.com", area:"No.70, 166 St, Tamwe",
+   angle:"28K followers. Site exists with a typo in the domain. Audit + fix, easy credibility win."},
+
+  // ---------- Food & hospitality ----------
+  {n:"MyFarm Restaurant", city:"Mandalay", cat:"Restaurant", fb:22485, web:null, prio:20, china:false,
+   phone:"+959446005507", email:"", area:"35th St, near circular road (Nor Shi La store)",
+   angle:"92% recommend from 1,090 reviews — exceptional offline reputation, zero owned web presence. Menu + reservation + Maps."},
+
+  {n:"Goldenfly Cake & Bake", city:"Mandalay", cat:"Bakery", fb:28139, web:null, prio:49, china:false,
+   phone:"+959769000096", email:"butterflycakeshop9@gmail.com", area:"78/103, Hnin Si St",
+   angle:"36K followers, 96% recommend (26). Sells via Viber/Telegram. Shared product catalogue + order form."},
+
+  {n:"ရွှေပြည့်လျှံ မုန့်တိုက် (Shwe Pyae Shan)", city:"Mandalay", cat:"Bakery (wholesale)", fb:17102, web:null, prio:50, china:false,
+   phone:"+959882257770", email:"shwepyaeshan.bakery@gmail.com", area:"90th St, bet. 25th & 26th",
+   angle:"WHOLESALE bakery — needs a B2B reorder portal and retailer ordering, not a pretty brochure. Higher ticket, stickier retainer."},
+
+  {n:"Golden Duck Mandalay", city:"Mandalay", cat:"Restaurant", fb:25080, web:"goldenduckmm.com", prio:51, china:false,
+   phone:"+959255944959", email:"marketing@goldenduckmm.com", area:"80th & 16th St corner",
+   angle:"Has a dedicated marketing@ email and a domain — they have a marketing function. Prime redesign + online booking lead."},
+
+  {n:"Enjoy Bakery", city:"Mandalay", cat:"Bakery", fb:8452, web:null, prio:52, china:false,
+   phone:"+959977098601", email:"yehtetpyaesone@gmail.com", area:"36th St & 89th St corner, Maha Aung Myay",
+   angle:"9.2K followers. Birthday cake service. Small but active — good bundle deal with 77 Cakes."},
+
+  {n:"Mandalay Restaurant (MDY Branch)", city:"Mandalay", cat:"Restaurant", fb:4128, web:null, prio:53, china:true,
+   phone:"+9592003990", email:"", area:"36th St, bet. 77th & 78th",
+   angle:"Chinese + Thai cuisine — bilingual Burmese/Chinese menu site. Small budget."},
+
+  {n:"ပခုက္ကူ မြန်မာထမင်းဆိုင်", city:"Mandalay", cat:"Restaurant", fb:5037, web:null, prio:54, china:false,
+   phone:"+959402555252", email:"", area:"33rd St, 85×86",
+   angle:"Local Burmese restaurant actively hiring 10 waiters — growing business. Simple menu + delivery info."},
+
+  // ---------- Construction ----------
+  {n:"YOO HTET Design & Construction Co., Ltd", city:"Mandalay", cat:"Construction", fb:8190, web:null, prio:21, china:false,
+   phone:"+959966651744", email:"yoohtet.construction@gmail.com", area:"62nd St, bet. 112th & 112(A), Chan Mya Thar Zi",
+   angle:"Already runs YouTube + TikTok — embeds project videos straight into a portfolio site. Strong visual case study."},
+
+  {n:"Zaw G Design & Construction", city:"Mandalay", cat:"Construction", fb:5365, web:"zawgconstruction.com", prio:55, china:false,
+   phone:"+959976916333", email:"info@zawgconstruction.com", area:"61st St, bet. 41st & 42nd, Mahar Aung Myay",
+   angle:"Two domains (zawgconstruction.com + homedesignmyanmar.com) — messy brand. Consolidation + project gallery pitch."},
+
+  {n:"PI Construction & Decoration", city:"Mandalay", cat:"Construction", fb:4648, web:"piconstruction.net", prio:56, china:false,
+   phone:"+959797778842", email:"piconstruction2k24@gmail.com", area:"Myo Oo St(5), Patheingyi",
+   angle:"Has a domain. Upgrade: speed, portfolio gallery, quote calculator."},
+
+  // ---------- Fitness / events / logistics ----------
+  {n:"POWER HOUSE FITNESS CLUB", city:"Yangon", cat:"Fitness", fb:131562, web:null, prio:57, china:false,
+   phone:"+959426946991", email:"", area:"No.9 Kabar Aye Pagoda Rd, Bahan",
+   angle:"131K followers, 1,331 reviews, NO website. Membership signup + class timetable + trainer profiles."},
+
+  {n:"He&She Photo Studio", city:"Yangon", cat:"Photography / wedding", fb:33970, web:null, prio:58, china:false,
+   phone:"+959773799238", email:"Khunnaung1020@gmail.com", area:"Rm 1007/5A, Yadanar Hnin Si Condo, Dagon Seikkan",
+   angle:"39K followers, 96% recommend (17). Gallery + package pricing + date-availability enquiry."},
+
+  {n:"Exposure Wedding Studio", city:"Yangon", cat:"Photography / wedding", fb:213526, web:"exposureweddingstudio.com", prio:59, china:false,
+   phone:"+959779000112", email:"exposureweddingstudio@gmail.com", area:"Kandaw Mingalar Garden, U Wizara Rd",
+   angle:"213K followers. Site exists — speed audit, gallery performance, booking funnel."},
+
+  {n:"His & Hers Events and Wedding Studio", city:"Yangon", cat:"Photography / wedding", fb:122033, web:"hisandhersphotostudio.com", prio:60, china:false,
+   phone:"+959250188137", email:"hnhbridal@gmail.com", area:"No.560 Ma Soe Yane, Mayangone",
+   angle:"129K followers, 300 reviews. Upgrade: package comparison, availability calendar, deposit payment."},
+
+  {n:"Wforwedding Myanmar", city:"Yangon", cat:"Photography / wedding", fb:49842, web:"wforwedding.com.mm", prio:61, china:false,
+   phone:"+959953141311", email:"yangon@wforwedding.com", area:"20 Kone Myint Yeiktha Ave, Mayangone",
+   angle:"50K followers. Site exists (has a .com.mm). Audit + e-commerce for invitations and favours."},
+
+  {n:"Shwe Mandalar Express", city:"Yangon", cat:"Bus / transport", fb:0, web:"shwemandalarexpress.com.mm", prio:62, china:false,
+   phone:"", email:"", area:"Yangon ↔ Mandalay ↔ Bagan ↔ Pyin Oo Lwin",
+   angle:"NOT a gap lead — it is your proof. Sells 52,000 MMK seats online with real seat selection. Use it to threaten BOSS Express."},
+
+  {n:"Shwe Thazin Co., Ltd", city:"Yangon", cat:"Exporter (pulses)", fb:0, web:"shwethazinmyanmar.com", prio:63, china:false,
+   phone:"", email:"", area:"Bahosi Housing, Bogyoke Aung San Rd, Lanmadaw",
+   angle:"3 factories, exports sesame/pulses worldwide — running a Joomla template site. Strong rebuild lead with real revenue."},
+
+  {n:"Pyei Phyo Aung Co., Ltd", city:"Yangon", cat:"Exporter (pulses)", fb:0, web:"ppagroups.com", prio:64, china:true,
+   phone:"", email:"ppaoffice@gmail.com", area:"No.74, 2F Wadan St, Lanmadaw",
+   angle:"Already multilingual (en/zh/fr/hi/ja/ms/th) — believes in i18n. Modernise: speed, RFQ flow, spec sheets."},
+
+  {n:"Shwe Min Medical Laboratory & Clinic", city:"Yangon", cat:"Clinic / lab", fb:17793, web:null, prio:65, china:false, hide:true,
+   phone:"", email:"", area:"", angle:""}
+];
+
+// de-duplicate / drop helper row
+const seen = new Set();
+const DATA = LEADS.filter(l => {
+  if(l.hide) return false;
+  if(seen.has(l.n)) return false;
+  seen.add(l.n);
+  return true;
+});
+
+const called = new Set(JSON.parse(localStorage.getItem('mm_called')||'[]'));
+let filter = 'all';
+
+const el = id => document.getElementById(id);
+const fmt = n => n >= 1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'') + 'K' : String(n);
+const digits = p => (p||'').replace(/[^0-9]/g,'');
+
+function saveCalled(){
+  localStorage.setItem('mm_called', JSON.stringify([...called]));
+}
+
+function render(){
+  const q = el('q').value.trim().toLowerCase();
+  const city = el('city').value;
+  const sort = el('sort').value;
+
+  let rows = DATA.filter(l => {
+    if(city && l.city !== city) return false;
+    if(filter === 'noweb' && l.web) return false;
+    if(filter === 'china' && !l.china) return false;
+    if(filter === 'visited' && !called.has(l.n)) return false;
+    if(q){
+      const hay = (l.n+' '+l.cat+' '+l.area+' '+l.city+' '+(l.angle||'')).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a,b) => {
+    if(sort === 'followers') return b.fb - a.fb;
+    if(sort === 'name') return a.n.localeCompare(b.n);
+    return a.prio - b.prio;
+  });
+
+  el('grid').innerHTML = rows.length ? rows.map(l => {
+    const isCalled = called.has(l.n);
+    const tel = digits(l.phone);
+    return `
+    <div class="card ${l.prio<=10?'prio':''}">
+      <div class="top">
+        <div class="name">${l.n}</div>
+        ${l.prio<=10?`<div class="rank">#${l.prio}</div>`:''}
+      </div>
+      <div class="meta">
+        <span class="tag city">${l.city}</span>
+        <span class="tag">${l.cat}</span>
+        ${l.fb?`<span class="tag fb">${fmt(l.fb)} followers</span>`:'<span class="tag">no FB figure</span>'}
+        ${l.china?'<span class="tag" style="color:#ffd166;border-color:#4a3b12">CN-linked</span>':''}
+      </div>
+      ${l.web
+        ? `<div class="has">Has site: <b style="color:#9ecbff">${l.web}</b> — upgrade lead</div>`
+        : `<div class="gap">✕ No website found</div>`}
+      ${l.area?`<div class="row"><b>Where:</b> ${l.area}</div>`:''}
+      ${l.phone?`<div class="row"><b>Phone:</b> ${l.phone}</div>`:''}
+      ${l.email?`<div class="row"><b>Email:</b> ${l.email}</div>`:''}
+      ${l.angle?`<div class="angle">${l.angle}</div>`:''}
+      <div class="acts">
+        ${tel?`<a href="tel:+${tel}" class="wa">Call</a>`:''}
+        ${l.email?`<a href="mailto:${l.email}">Email</a>`:''}
+        <button data-call="${l.n.replace(/"/g,'&quot;')}">${isCalled?'✓ Called':'Mark called'}</button>
+      </div>
+    </div>`;
+  }).join('')
+  : `<div class="empty">No leads match. Clear the search or switch the filter.</div>`;
+
+  // stats (always over full dataset)
+  el('sLeads').textContent = DATA.length;
+  el('sNoWeb').textContent = DATA.filter(l=>!l.web).length;
+  el('sReach').textContent = fmt(DATA.reduce((s,l)=>s+l.fb,0)) + '+';
+  el('sCalls').textContent = called.size;
+}
+
+el('grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-call]');
+  if(!b) return;
+  const n = b.dataset.call;
+  called.has(n) ? called.delete(n) : called.add(n);
+  saveCalled(); render();
+});
+
+el('q').addEventListener('input', render);
+el('city').addEventListener('change', render);
+el('sort').addEventListener('change', render);
+
+document.querySelectorAll('.chip[data-f]').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    filter = c.dataset.f;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
