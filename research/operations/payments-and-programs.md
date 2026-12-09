@@ -63,6 +63,96 @@ next year, that is a line on the invoice, not a crisis.
 
 ---
 
+
+---
+
+## Virtual cards — the legitimate route in Myanmar
+
+There **is** an official path, and it is a local bank, not a foreign crypto service.
+
+### CB Bank Virtual Visa Prepaid Card
+
+| | |
+|---|---|
+| **What it is** | A Visa prepaid card with no physical plastic; it lives inside the **CB Card+** app |
+| **Who can get it** | Myanmar citizens and resident permit holders, **18+** |
+| **Issuing fee** | **None** — free to apply |
+| **Where** | `cardapp.cbbank.com.mm`, then the CB Card+ app |
+| **Currency** | **USD** |
+| **Top up** | CB Card+, CB Pay, CB mobile banking, or cash at a counter |
+| **Use it for** | Online / e-commerce payments, accepted abroad wherever Visa works |
+| **Lifetime** | 5 years |
+| **Cannot do** | ATM withdrawals, POS cash out, refunds on e-commerce |
+
+**The regulatory ceiling matters:** under Central Bank of Myanmar Letter 42/2022, international
+**prepaid** cards are capped at **US$2,500**. International **credit** cards are capped at 5 million
+MMK. That $2,500 ceiling is 200 times more than a domain costs, so it is not a constraint for this
+business — it only matters if you ever need to pay a large cloud bill.
+
+### MCB Visa Credit Card — the other local option
+
+If you can meet the requirements, a real credit card is stronger than a prepaid one: 21+, minimum
+income around 400,000 MMK, and you must open a current account with MCB. It gives domestic and
+international e-commerce, contactless, and up to 45 days interest-free.
+
+**This is the one Microsoft would accept.** Prepaid is not.
+
+---
+
+## The warning: do not use "no-KYC crypto virtual cards"
+
+You will find services advertising virtual Visa/Mastercard cards that need no ID, funded with
+crypto, pitched directly at "countries with banking restrictions like Iran, Russia, Myanmar".
+**Do not use them, and do not let a client's domain depend on one.** Five reasons:
+
+1. **Many explicitly exclude Myanmar anyway.** Major prepaid issuers list Myanmar among countries
+   they will not serve. You will pay, then discover the card is declined.
+2. **Visa and Mastercard run their own sanctions compliance**, separately from whoever issues the
+   card. A card sold as a bypass does not bypass the network.
+3. **Most are non-reloadable and have no 3D Secure**, so subscriptions fail and large merchants
+   reject them. That is exactly the case a domain renewal hits.
+4. **You pay in crypto.** Central Bank of Myanmar restrictions on crypto make this a legal risk on
+   top of a financial one, and if the service vanishes you have no chargeback — you sent
+   irreversible currency to an anonymous operator.
+5. **Crypto cards are frequently scams or get shut down mid-balance.** There is no consumer
+   protection and no one to complain to in Myanmar.
+
+The legitimate CB prepaid card costs nothing to issue and does the same job lawfully. There is no
+reason to take the risk.
+
+---
+
+## What a virtual card actually gets you, and what it does not
+
+| Want to pay | CB Virtual Prepaid works? | Notes |
+|---|---|---|
+| `.com` domain, ~$12/yr | **yes** | the main reason to get one |
+| Cloudflare paid tier, $5/mo | yes | not needed yet |
+| Zoho Mail paid | yes | monthly recurring — make sure the balance is topped up |
+| GitHub paid seats | yes | later |
+| **Microsoft for Startups** | **no** | they refuse prepaid and virtual cards by policy |
+| AWS Activate / Google for Startups | **no** | same reason |
+| Facebook ads | yes | but a local agency is easier |
+
+So: a CB virtual card unblocks **buying things** — domains, subscriptions, software. It does **not**
+unblock **startup credit programs**, because those specifically want a real bank credit card. Do not
+get one expecting to unlock Azure credits.
+
+---
+
+## The simpler answer, still
+
+Even with a virtual card available, **the reseller route is less work**:
+
+- A local registrar takes 55,000 MMK and handles the dollar side.
+- You avoid topping up a USD balance before every renewal.
+- You avoid the card being declined on a renewal day and losing a client's domain.
+- You keep a receipt in kyat for the client's invoice.
+
+Get the CB virtual card **for your own subscriptions** — Figma, a font licence, a domain for your
+own portfolio. Use the reseller for **client domains**, because a client's address should never
+depend on whether your card had enough balance on a Tuesday.
+
 ## What to say to a client about the domain, given all this
 
 > "ဒိုမိန်း ကို မန္တလေးက ဝန်ဆောင်မှု ဆိုင်ကနေ ဝယ်လို့ ရပါတယ်။ ကျွန်တော် ကူညီ ဝယ်ပေးနိုင်ပါတယ်။ ဈေးက
