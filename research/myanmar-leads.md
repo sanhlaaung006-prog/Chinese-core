@@ -91,7 +91,7 @@ in Mandalay can offer that.
 |---|---|---|---|---|
 | **CSK Chinese Language Centre** | **119,891 likes** | Yay Ni Canal St, bet. 39th A & 40th St / 72nd–73rd St, Mahar Aung Myay, Mandalay · +95 9 778 882114 · chinesecsk@gmail.com · TikTok @cskchinesecentre · since 2003 | **NONE** (directory lists Facebook as its website) | Flagship target. 119K followers, 92% recommend (324 reviews), zero web presence. Pitch: site + HSK app + enrolment form. |
 | **Chel Chinese Class** | 24,217 followers | **68B**, 111×112, Mandalay · +95 9 799 280485 · **enrolment Viber/Telegram 09952548131** · chelauthor@gmail.com | **NONE** | 100% recommend (17 reviews). Training centre for Chinese speaking skills and HSK. Constant lesson-style posts — they already make content, they have nowhere to keep it. |
-| **Sandar Chinese Language Center** | 24,233 likes / 30K followers | 69th St, bet. 41st & 42nd, Mandalay · +95 9 40701 9944 · sandarchinese150@gmail.com | **NONE** | 100% recommend (14 reviews). Serves university students & adults. |
+| **Sandar Chinese Language Center** | 24,233 likes / 30K followers | 69 Street, bet. 41 & 42, Mandalay · +95 9 40701 9944 · sandarchinese150@gmail.com · TikTok @sandarchineseschool | **NONE** | 100% recommend (14 reviews). Teaching Chinese for university students and adults, **Mandalay AND Yangon campuses**. Sells a **6 Months Job Package, Basic to HSK 4, certificate on completion**; also Regular Class (HSK-based) and Young Learner Class ages 6–13. Money lead: a career package, not a hobby course. |
 | **PCLC Chinese Language Centre** | 130 followers | Mandalay · +95 9 970 633119 · Telegram @pclc03 | **NONE** | Small/new. Lower budget, but fast yes and good portfolio filler. |
 | **Goal Chinese Language Center** | 3,745 likes / 4.1K followers | Mandalay · +95 9 40142 0240 | **NONE** | Mid-size, active. |
 | **Shwe Pyi Thit Agricultural Machinery** | 46,810 likes / 55K followers | 69(A) St, bet. 132nd & 133rd, Satmhu(1), Mandalay · +95 9 44272 1002 | **NONE** | (Not a language school — see Tier B. Listed here only as a scale comparison.) |
@@ -382,6 +382,26 @@ collected in one place. That is true and checkable.
 
 Three photographs, generated for the concept and labelled illustrative: handwritten pinyin
 notes, an empty classroom with warm window light, and a phone filming a character-writing video.
+
+### Sandar Chinese Language Center — `preview/sandar-concept.jpg`
+
+The third asset, deliberately built unlike the other two. Chel is a lesson library, MK a jade
+catalogue, CSK a fee table. Sandar sells a **career track**, so the page is a programme: a
+twenty-month style ladder from HSK 1 to HSK 4 with months under each rung, two campus cards,
+and the 6 Months Job Package as the hero product.
+
+Palette is deep ink blue on warm sand — cooler and more institutional than Chel's jade, because
+Sandar's audience is choosing a career, not a hobby.
+
+Copy is limited to what Sandar publishes: 24,233 likes, 100% from 14 reviews, 69 Street between
+41 and 42, both campuses, HSK-based teaching, the 6-month Basic-to-HSK-4 package with a
+certificate, Regular Class, and Young Learner Class for ages 6–13. **No fee appears.** The dark
+card reads "ဈေးနှုန်း မေးပါ / FEES ON REQUEST".
+
+Two things were deliberately left out because they are NOT verified: the street address of the
+Yangon campus, and any claim that the 6-month package guarantees a job. The card says it
+prepares you for the workplace, which is what their own copy says.
+
 
 
 ---
