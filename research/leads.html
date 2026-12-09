@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#0b0d0e; --panel:#14181b; --panel2:#1a1f23; --line:#242b30;
-    --neon:#9eff00; --txt:#fff; --muted:#828b93; --amber:#ffb020; --red:#ff5c5c;
+    --neon:#b9d69a; --txt:#fff; --muted:#828b93; --amber:#ffb020; --red:#ff5c5c;
   }
   *{box-sizing:border-box}
   body{
@@ -55,7 +55,8 @@
     color:var(--muted);border:1px solid var(--line);font-weight:600}
   .tag.city{color:#9ecbff;border-color:#22374a;background:#101c26}
   .fb{color:#8ab4f8;font-weight:700}
-  .gap{color:var(--red);font-weight:700;font-size:12px}
+  .gap{color:var(--red);font-weight:600;font-size:12px;letter-spacing:.2px}
+  .gap:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px}
   .has{color:var(--muted);font-size:12px}
   .row{font-size:13px;color:var(--muted)}
   .row b{color:#c9d1d7;font-weight:600}
@@ -144,7 +145,7 @@ const LEADS = [
    angle:"30K followers. Serves university students and adults. 100% recommend (14 reviews). No domain."},
 
   {n:"UNITY Private School – Mandalay", tiktok:"unityprivateschool", city:"Mandalay", cat:"Private school", fb:40767, web:null, prio:4, china:false,
-   phone:"", email:"", area:"Mandalay (KG/Year-1 → Grade-11/Year-12)",
+   phone:"", email:"", area:"Mandalay (KG/Year-1 to Grade-11/Year-12)",
    angle:"40K followers, full K-12 school, no website. Online admission form + fee schedule is an easy ROI story for parents."},
 
   {n:"MK Myanmar – Jade & Jewellery", tiktok:"mk.myanmarjade.offical", city:"Mandalay", cat:"Jade / jewellery", fb:136686, web:null, prio:5, china:true,
@@ -260,7 +261,7 @@ const LEADS = [
   // ---------- Retail / trade ----------
   {n:"Myat Yadanar San Gold & Jewellery", city:"Mandalay", cat:"Gold / jewellery", fb:107949, web:null, prio:16, china:true,
    phone:"+959982969414", email:"", area:"34th St, 71×72, Mandalay",
-   angle:"108K followers. Gold prices move daily → live gold-rate widget + catalogue + WhatsApp/WeChat ordering. Strong China-trade fit."},
+   angle:"108K followers. Gold prices move daily to live gold-rate widget + catalogue + WhatsApp/WeChat ordering. Strong China-trade fit."},
 
   {n:"Tokyo Car Showroom", city:"Mandalay", cat:"Car showroom", fb:125358, web:"tokyoautomyanmar.com", prio:41, china:false,
    phone:"+959950100700", email:"tokyoautomm@gmail.com", area:"116 St, bet. 67th & 68th",
@@ -453,7 +454,7 @@ function render(){
       </div>
       ${l.web
         ? `<div class="has">Has site: <b style="color:#9ecbff">${l.web}</b> — upgrade lead</div>`
-        : `<div class="gap">✕ No website found</div>`}
+        : `<div class="gap">No website found</div>`}
       ${l.tiktok?`<div class="row"><b>TikTok:</b> <a href="https://www.tiktok.com/@${l.tiktok}" target="_blank" rel="noopener" style="color:#8ab4f8">@${l.tiktok}</a></div>`:''}
       ${l.telegram?`<div class="row"><b>Telegram:</b> <a href="https://t.me/${l.telegram.replace('@','')}" target="_blank" rel="noopener" style="color:#8ab4f8">${l.telegram}</a></div>`:''}
       ${l.contact?`<div class="row"><b>Messaging:</b> ${l.contact}</div>`:''}
@@ -465,7 +466,7 @@ function render(){
       <div class="acts">
         ${tel?`<a href="tel:+${tel}" class="wa">Call</a>`:''}
         ${l.email?`<a href="mailto:${l.email}">Email</a>`:''}
-        <button data-call="${l.n.replace(/"/g,'&quot;')}">${isCalled?'✓ Called':'Mark called'}</button>
+        <button data-call="${l.n.replace(/"/g,'&quot;')}">${isCalled?'Called':'Mark called'}</button>
       </div>
     </div>`;
   }).join('')
