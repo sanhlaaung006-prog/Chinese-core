@@ -90,7 +90,7 @@ in Mandalay can offer that.
 | Business | Followers | Location / Contact | Website? | Angle |
 |---|---|---|---|---|
 | **CSK Chinese Language Centre** | **119,891 likes** | Yay Ni Canal St, bet. 39th A & 40th St / 72nd–73rd St, Mahar Aung Myay, Mandalay · +95 9 778 882114 · chinesecsk@gmail.com · TikTok @cskchinesecentre · since 2003 | **NONE** (directory lists Facebook as its website) | Flagship target. 119K followers, 92% recommend (324 reviews), zero web presence. Pitch: site + HSK app + enrolment form. |
-| **Chel Chinese Class** | 24,217 followers | 68B, 111×112, Mandalay · +95 9 799 280485 · chelauthor@gmail.com | **NONE** | 100% recommend (17 reviews). Posts daily teaching content — they're already creating content, they just have nowhere to put it. |
+| **Chel Chinese Class** | 24,217 followers | **68B**, 111×112, Mandalay · +95 9 799 280485 · **enrolment Viber/Telegram 09952548131** · chelauthor@gmail.com | **NONE** | 100% recommend (17 reviews). Training centre for Chinese speaking skills and HSK. Constant lesson-style posts — they already make content, they have nowhere to keep it. |
 | **Sandar Chinese Language Center** | 24,233 likes / 30K followers | 69th St, bet. 41st & 42nd, Mandalay · +95 9 40701 9944 · sandarchinese150@gmail.com | **NONE** | 100% recommend (14 reviews). Serves university students & adults. |
 | **PCLC Chinese Language Centre** | 130 followers | Mandalay · +95 9 970 633119 · Telegram @pclc03 | **NONE** | Small/new. Lower budget, but fast yes and good portfolio filler. |
 | **Goal Chinese Language Center** | 3,745 likes / 4.1K followers | Mandalay · +95 9 40142 0240 | **NONE** | Mid-size, active. |
@@ -364,6 +364,25 @@ site"* so it can never be mistaken for something that already exists.
 
 It is rendered as SVG rather than with ImageMagick, because ImageMagick has no complex-script
 shaping and breaks every Burmese cluster. See `preview/renderer/README.md`.
+
+### Chel Chinese Class — `preview/chel-concept.jpg`
+
+The second asset. Jade-ink on exercise-book cream, deliberately unlike both the CSK page (a
+fee table) and the MK page (a plum catalogue). The spine is a **lesson library**: their whole
+problem is that good teaching content disappears down a Facebook feed, so the concept shows the
+same lessons kept in one place.
+
+Copy is limited to what Chel publishes: 24,217 followers, 100% recommend from 17 reviews, the
+68B address at 111 × 112, HSK tuition, their phone, the TikTok enrolment Viber 09952548131, and
+their email. **No fee appears anywhere** — the footer says fees are to be confirmed by them.
+
+One claim was softened during review: an earlier draft said "we post a lesson every day". Their
+feed is plainly very active, but nobody counted the days, so it now says the Facebook lessons are
+collected in one place. That is true and checkable.
+
+Three photographs, generated for the concept and labelled illustrative: handwritten pinyin
+notes, an empty classroom with warm window light, and a phone filming a character-writing video.
+
 
 ---
 

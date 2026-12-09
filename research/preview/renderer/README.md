@@ -54,3 +54,24 @@ Writes two files:
 
 Copy the Inter / Newsreader / Padauk / Noto Sans SC TTFs to the paths named at the top of
 `build.mjs`.
+
+## Burmese numerals at display size
+
+Burmese digits are drawn with the same strokes as Latin letters — `၂` is a hook that reads as
+`J`, `၀` is a ring, `၃` resembles `Q`, `၆` resembles `၈` reversed. At 12px in a phone screenshot
+they are unambiguous. At 30px as a headline figure they read as nonsense letters.
+
+So big figures are written in Latin numerals (`24,217`, `100%`, `68B`) and left to Inter. Burmese
+numerals stay in running Burmese text, where the surrounding words tell the reader what they are.
+This is how commercial Burmese design actually handles it; it is not an inconsistency.
+
+## The ra-hswe bracket is correct
+
+`ကြ`, `ပြ`, `ြမန်` — HarfBuzz selects Padauk's *wide* ra-hswe (`u103C.wide`), which encloses the
+consonant in a bracket: `ကြ` is drawn as `[` + `က`. In Noto Sans Myanmar the same cluster draws as
+a hook under the consonant instead.
+
+Both are correct. Padauk is the de-facto standard for Myanmar script, so the bracket is what native
+readers expect. **Do not "fix" it** — at small sizes it resembles a missing-glyph box, which is
+what makes it tempting to chase. If a reviewer flags it as a broken glyph, check the size and the
+font, not the text.
