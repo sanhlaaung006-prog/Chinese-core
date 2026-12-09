@@ -168,7 +168,7 @@ you can meet them in person, which closes deals in Myanmar far better than cold 
 
 | Business | Followers | Contact | Website? | Angle |
 |---|---|---|---|---|
-| **UNITY Private School – Mandalay** | **40,767 likes** | Mandalay (KG to Grade 12) | **NONE** | 40K followers, full K-12 school, **no website**. Online admission form is an obvious, high-value sell. |
+| **UNITY Private School – Mandalay** | **40,767 likes** | Corner 30th & 56th St, Chan Aye Thar San, Mandalay · 09 2036142 / 09 43167345 · info@unity.edu.mm | **HAS ONE: unity.edu.mm** | **CORRECTION.** Earlier drafts listed this as "no website". It has a full site: about, admissions, per-campus pages, Burmese and English. Four campuses (Mandalay, Kyauk Se boys' and girls', Myingyan), est. 2001, Pearson Edexcel centre 92626/92666. Do **not** pitch a first website here. If you approach at all, the angle is a rebuild or an admissions/conversion improvement, and only after auditing the existing site. |
 | **Yangon International School, Mandalay** | 13,336 followers | MA-42, Ye Mon Taung Qtr, Mahar Aung Myay, Mandalay · +95 9 777 603000 · admission.mdy@yis.edu.mm | yismyanmar.com exists | Has a site — audit for speed/mobile (likely slow). |
 | **Sovereign Myanmar Pre-School** | 7,569 likes / 7.9K | 67th St bet. 104th & 105th, Mandalay · +95 9 201 0211 | **NONE** | **Moved from Facebook to Telegram** (Jan 2025) — actively migrating channels. Perfect moment to sell "own your presence." |
 | **First Prize Private School & First Smile Pre School** | 4,372 likes / 5.3K | 48th St × Khaing Shwe War (School II); 52×53 Aung San St (I), Mandalay · +95 9 42831 7546 | **NONE** | Two campuses, so it needs campus pages and enrolment. |
@@ -334,8 +334,8 @@ The searches used here are repeatable. These are the highest-yield sources:
    Facebook as their site. Your Chinese-app angle is a perfect fit.
 2. **Chel Chinese Class** — 24K followers, daily content creator, no site.
 3. **Sandar Chinese Language Center** — 24K likes, university/adult market, no site.
-4. **UNITY Private School – Mandalay** — 40K followers, K-12, no site. Online admission is an
-   easy ROI story.
+4. ~~UNITY Private School – Mandalay~~ — **removed from the call list.** It already runs
+   unity.edu.mm. Replaced by **MK Myanmar – Jade & Jewellery**.
 5. **MK Myanmar – Jade & Jewellery** — 136K followers, Chinese buyers, needs a catalogue. Biggest
    single opportunity in Mandalay.
 6. **ကျော်ကြား Car ShowRoom** — 70K followers, daily car posts, no searchable stock.

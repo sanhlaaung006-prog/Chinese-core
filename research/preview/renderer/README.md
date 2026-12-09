@@ -27,6 +27,16 @@ Fonts: Padauk (Burmese), Newsreader (Latin display), Inter (Latin UI), Noto Sans
 - `fs.readFileSync()` returns a Buffer that may share a pooled `ArrayBuffer`. Passing `.buffer`
   straight to `opentype.parse()` silently yields a font with no glyphs. Slice it:
   `buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)`.
+- **Padauk contains no Latin at all** — no letters, no digits, no comma, no full stop. Only
+  Burmese. So any string that mixes scripts ("HSK 1", "09 777 398549", a Burmese numeral
+  followed by a comma) must be split into runs and each run shaped with a font that covers it.
+  `splitRuns()` + `richText()` in `shaper.mjs` do this.
+- **Runs need an explicit pen offset.** Each `shapeText()` call starts at x=0, so simply
+  concatenating two runs puts them on top of each other. `richText()` passes the accumulated
+  pen in as `x0`; wrapping runs in `<g transform>` instead does *not* work, because the path data
+  is already in 26.6 fixed point and the group scale would be applied twice.
+- **Burmese numerals look like Latin letters.** `၂` is a hook that resembles "J", `၀` is a
+  circle, `၃` resembles "Q". `၂၀၀၁` correctly reads 2001. Do not "fix" this.
 
 ## Run
 
