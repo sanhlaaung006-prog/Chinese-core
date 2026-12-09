@@ -32,8 +32,15 @@ Fonts: Padauk (Burmese), Newsreader (Latin display), Inter (Latin UI), Noto Sans
 
 ```bash
 npm i harfbuzzjs opentype.js sharp
-node build.mjs          # writes ../family-concept.jpg
+node build.mjs
 ```
+
+Writes two files:
+
+- `../family-concept.jpg` — 1440x1800, quality 93. The email/attachment version.
+- `../family-concept-2x.png` — 2880x3600, lossless. For slides, print, or zooming in on
+  the Burmese glyphs. It is rasterised from the SVG at `density: 144`, not upscaled from
+  the JPEG, so the curves stay sharp.
 
 Copy the Inter / Newsreader / Padauk / Noto Sans SC TTFs to the paths named at the top of
 `build.mjs`.

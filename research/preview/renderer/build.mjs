@@ -172,5 +172,15 @@ T('Design concept, not a live site.', EN4, 11, 1090, FY+62, MUTED);
 T('Contents from CSK public pages only.', EN4, 11, 1090, FY+80, MUTED);
 
 svg += '</svg>';
-await sharp(Buffer.from(svg)).jpeg({quality:93}).toFile('family-concept.jpg');
+const svgBuf = Buffer.from(svg);
+
+// Email / attachment version: 1440px wide, small enough to attach anywhere.
+await sharp(svgBuf).jpeg({quality:93}).toFile('family-concept.jpg');
+
+// Presentation / print version: 2x, lossless PNG. Scaled via SVG density so the
+// vector is re-rasterised rather than the JPEG being upscaled.
+await sharp(svgBuf, {density:144}).png({compressionLevel:9}).toFile('family-concept-2x.png');
+
+const meta = await sharp('family-concept-2x.png').metadata();
 console.log('OK  H=',H,' courses bottom=',ry, ' footer top=',FY);
+console.log('   2x export:', meta.width+'x'+meta.height);
