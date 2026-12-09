@@ -69,6 +69,23 @@ sanhlaaung006@gmail.com
 
 ---
 
+**Pricing shape.** Lead with the range, then name the rungs:
+
+> ကုန်ကျစရိတ်က ၅ သိန်းကနေ ၁၅ သိန်းအတွင်း ရှိပါတယ်။ စပြီး စတင်ချင်ရင် ၅ သိန်း — စာမျက်နှာ တစ်ခု၊
+> Viber ခလုတ်၊ ဖုန်းမှာ မြန်မြန် ပွင့်အောင်။ ၇ သိန်း ဆိုရင် အပိုင်း ပိုပြီး၊ ဘာသာစကား နှစ်မျိုး။
+
+**The domain, if the client asks.** Do not offer to buy it for them, and do not build the price
+around it. Their deposit pays for it, and it goes in their name:
+
+> ဒိုမိန်း နာမည် (ဥပမာ — ဆိုင်နာမည်.com) က ၅၅,၀၀၀ လောက် ကုန်ပါမယ်။ အဲဒါက ဆိုင်နာမည်နဲ့ ဖြစ်ရပါမယ်။
+> ဒီဇိုင်း အတည်ဖြစ်ရင် ဒိုမိန်း ဝယ်ပြီး လွှင့်ပေးပါမယ်။
+
+Before they have paid, the preview lives at an address like `mk-jade.pages.dev`. Say so plainly —
+it costs nothing and it is honest:
+
+> ဒီဇိုင်းကို ဒီလင့်ခ်မှာ ကြည့်နိုင်ပါတယ် — [pages.dev လင့်ခ်]။ ဒါက ဒီဇိုင်း ပြ draft ပါ။ အတည်ဖြစ်ရင်
+> ဆိုင်နာမည်နဲ့ ဒိုမိန်း လွှင့်ပေးပါမယ်။
+
 ## Placeholders
 
 | Placeholder | Fill |
