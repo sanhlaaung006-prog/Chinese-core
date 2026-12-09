@@ -143,7 +143,8 @@ T('အခမဲ့ အဆင့် စစ်ဆေးပေးပါတယ်။
 rule(64,y+176,W-64,'#2c3a4a');
 T('၀၉ ၄၀၇ ၀၁၉ ၉၄၄',MM7,20,64,y+228,BRASS);
 T('Viber မှ ဆက်သွယ်ပါ',MM4,10.5,64,y+254,'#7f7260');
-T('sanhlaaung006@gmail.com',EN4,13.5,520,y+228,'#f2e8d8');
+// The school's inbox, NOT the designer's. My address belongs in the Viber message only.
+T('sandarchinese150@gmail.com',EN4,12.5,520,y+228,'#f2e8d8');
 micro('EMAIL',520,y+254,'#7f7260');
 T('69 Street',EN6,13.5,940,y+228,'#f2e8d8');
 T('၄၁ × ၄၂ လမ်းကြား',MM4,10.5,940,y+254,'#7f7260');
