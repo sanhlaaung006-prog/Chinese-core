@@ -1,0 +1,20 @@
+name = "phoneswap"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"
+
+# Bindings. Create the database once with:
+#   wrangler d1 create phoneswap
+# then paste its id below. Without it the site still runs on sample listings.
+[[d1_databases]]
+binding = "DB"
+database_name = "phoneswap"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+# Per-IP chat throttle. Create with: wrangler kv namespace create CHAT_KV
+[[kv_namespaces]]
+binding = "CHAT_KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
+
+# Workers AI is a platform binding — no key, no card, 10,000 neurons a day free.
+[ai]
+binding = "AI"
