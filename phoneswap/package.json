@@ -12,7 +12,15 @@
     "test:e2e": "node tests/audit.mjs && node tests/a11y.mjs",
     "test:load": "node tests/load.mjs",
     "test:all": "npm test && npm run test:load",
-    "test:a11y": "node tests/a11y.mjs"
+    "test:a11y": "node tests/a11y.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint && npm run test:unit && npm run test:e2e",
+    "test:file": "node --test",
+    "db:migrate": "node scripts/db.mjs migrate",
+    "db:seed": "node scripts/db.mjs seed",
+    "db:seed:reset": "node scripts/db.mjs reset",
+    "db:diff": "node scripts/db.mjs diff",
+    "db:query": "node scripts/db.mjs query"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +33,7 @@
     "prettier": "^3.10.2",
     "stylelint": "^16.26.1",
     "stylelint-config-standard": "^36.0.1",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "type": "module",
