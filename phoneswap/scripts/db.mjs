@@ -20,8 +20,11 @@ const ROOT = path.join(import.meta.dirname, '..');
 const DB_PATH = process.env.PHONESWAP_DB || path.join(ROOT, 'local.db');
 const SCHEMA = path.join(ROOT, 'src', 'schema.sql');
 
+/** @param {string} s */
 const dim = (s) => `\x1b[2m${s}\x1b[0m`;
+/** @param {string} s */
 const red = (s) => `\x1b[31m${s}\x1b[0m`;
+/** @param {string} s */
 const green = (s) => `\x1b[32m${s}\x1b[0m`;
 
 function open({ readOnly = false } = {}) {
@@ -73,6 +76,7 @@ async function seed() {
   // Fraud fixtures describe expected gate output; they are not listings. The
   // rows belong on the real seeded listings that the same rules would hold, so
   // the ops queue has something a person can actually open.
+  /** @type {Record<string,string>} */
   const FIXTURE_TO_LISTING = {
     fx_price_low: 'lst_iphone13_cheap',
     fx_duplicate_imei: 'lst_iphone12_dupe',
@@ -91,16 +95,24 @@ async function seed() {
     for (const hit of f.expected_hits) {
       // action comes from the gate, not the fixture, so the queue always shows
       // what the rule actually does
-      const action = hit.action || 'hold';
+      const action = /** @type {any} */ (hit).action || 'hold';
       insertHold.run(`${listingId}_${hit.code}`, listingId, hit.code, action,
-        JSON.stringify(hit.evidence || {}), now);
+        JSON.stringify(/** @type {any} */ (hit).evidence || {}), now);
       holds++;
     }
   }
 
-  const count = (t) => db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n;
+  /** @param {string} t */
+  const count = (t) => {
+    const row = /** @type {any} */ (db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get());
+    return row?.n ?? 0;
+  };
+  const listings = count('listings');
+  const fees = count('deliveries');
+  // Close only after every read. Closing first made `db:seed` fail with
+  // "database is not open" while the data had in fact been written.
   db.close();
-  console.log(green('seed') + `  listings ${count('listings')} · fees ${count('deliveries')} · holds ${holds}`);
+  console.log(green('seed') + `  listings ${listings} · fees ${fees} · holds ${holds}`);
 }
 
 async function diff() {
@@ -110,7 +122,7 @@ async function diff() {
   const tables = db
     .prepare(`SELECT name FROM sqlite_master WHERE type='table' ORDER BY name`)
     .all()
-    .map((r) => r.name);
+    .map((/** @type {any} */ r) => r.name);
   const expected = [
     'bookings', 'deliveries', 'escalations', 'holds', 'idempotency',
     'inspections', 'listings', 'orders', 'payments', 'reports', 'sellers',
@@ -125,8 +137,8 @@ async function diff() {
 
   // Fixture drift: a township in the data file with no delivery row means the
   // assistant would quote a fee that the database cannot confirm.
-  const inDb = new Set(db.prepare(`SELECT township FROM deliveries`).all().map((r) => r.township));
-  const missingFees = deliveryFees.filter((t) => !inDb.has(t.name)).map((t) => t.name);
+  const inDb = new Set(db.prepare(`SELECT township FROM deliveries`).all().map((/** @type {any} */ r) => r.township));
+  const missingFees = deliveryFees.filter((/** @type {any} */ t) => !inDb.has(t.name)).map((/** @type {any} */ t) => t.name);
   if (missingFees.length) {
     console.log(red(`townships in fixtures but not in the database: ${missingFees.join(', ')}`));
     problems += missingFees.length;
@@ -140,7 +152,7 @@ async function diff() {
   };
   for (const [table, cols] of Object.entries(required)) {
     if (!tables.includes(table)) continue;
-    const have = db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name);
+    const have = db.prepare(`PRAGMA table_info(${table})`).all().map((/** @type {any} */ c) => c.name);
     const gone = cols.filter((c) => !have.includes(c));
     if (gone.length) {
       console.log(red(`${table} is missing columns: ${gone.join(', ')}`));
@@ -159,6 +171,7 @@ async function diff() {
 // Read-only, enforced by both the parser and the connection.
 const ALLOWED = /^\s*(SELECT|PRAGMA|EXPLAIN|WITH)\b/i;
 
+/** @param {string} sql */
 function query(sql) {
   if (!sql || !sql.trim()) {
     console.error(red('No SQL given. Usage: npm run db:query -- "SELECT ..."'));
@@ -211,6 +224,6 @@ try {
       process.exit(cmd ? 1 : 0);
   }
 } catch (e) {
-  console.error(red(`db: ${e.message}`));
+  console.error(red(`db: ${e instanceof Error ? e.message : String(e)}`));
   process.exit(1);
 }

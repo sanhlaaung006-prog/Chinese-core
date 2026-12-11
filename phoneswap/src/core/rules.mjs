@@ -117,7 +117,7 @@ export function isDepositFirst(text) {
  *
  * @param {{
  *   model?:string, storage?:string, grade?:string, price?:number,
- *   imei?:string, description?:string, title?:string,
+ *   imei?:string, imeiHash?:string, description?:string, title?:string,
  *   challenge?:{ code?:string, expiresAt?:string|null }|null,
  *   knownImeiHashes?: Iterable<string>,
  *   median?: number|null,
@@ -128,6 +128,10 @@ export function isDepositFirst(text) {
  * @returns {GateResult}
  */
 export function gate(listing) {
+  // A gate is called with whatever arrived. Reading a property off null here is
+  // the exact failure that once killed the whole server process, so the input is
+  // coerced once, at the top, and never trusted again.
+  if (!listing || typeof listing !== 'object') listing = /** @type {any} */ ({});
   /** @type {RuleHit[]} */
   const hits = [];
   const now = listing.now ?? Date.now();

@@ -227,9 +227,17 @@ export const fraudFixtures = [
 ];
 
 /** Median for a fixture input, resolved the way the gate resolves it. */
-export function medianFor(model, storage, grade, { factorStorage, factorGrade }) {
-  const entry = Object.entries(MEDIANS).find(([k]) => model.toLowerCase().includes(k));
+/**
+ * @param {string} model
+ * @param {string} storage
+ * @param {string} grade
+ * @param {{ factorStorage:(s:string)=>number, factorGrade:(g:string)=>number }} factors
+ */
+export function medianFor(model, storage, grade, factors) {
+  const entry = Object.entries(MEDIANS).find(([k]) => String(model).toLowerCase().includes(k));
   if (!entry) return null;
   const [, data] = entry;
-  return Math.round(data.median * factorStorage(storage || data.base) * factorGrade(grade));
+  return Math.round(
+    data.median * factors.factorStorage(storage || data.base) * factors.factorGrade(grade),
+  );
 }

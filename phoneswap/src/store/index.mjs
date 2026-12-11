@@ -85,6 +85,12 @@ export function memoryStore() {
   const payments = new Map();
   /** @type {Map<string, unknown>} */
   const idempotency = new Map();
+  /** @type {Array<{id:string, slot_id:string, contact_hash:string, status:string, created_at:string}>} */
+  const bookings = [];
+  /** @type {Array<{id:string, conversation_id:string, reason:string, detail:string, status:string, created_at:string}>} */
+  const escalations = [];
+  /** @type {Map<string, any>} */
+  const inspections = new Map();
 
   /** @param {any} data */
   const requireKey = (data) => {
@@ -209,6 +215,59 @@ export function memoryStore() {
     },
 
     /** @param {string} key @param {unknown} result */
+    /** @param {{slot_id:string, contact_hash:string, idempotency_key?:string}} data */
+    async addBooking(data) {
+      // One contact, one slot. The unique constraint the schema declares, held
+      // here too so the dev server behaves like D1.
+      const clash = bookings.find(
+        (b) => b.slot_id === data.slot_id && b.contact_hash === data.contact_hash,
+      );
+      if (clash) return clash;
+      const row = {
+        id: uid('bk'),
+        slot_id: String(data.slot_id || ''),
+        contact_hash: String(data.contact_hash || ''),
+        status: 'booked',
+        created_at: new Date().toISOString(),
+      };
+      bookings.push(row);
+      return row;
+    },
+
+    /** @param {{conversation_id:string, reason:string, detail?:string}} data */
+    async addEscalation(data) {
+      const row = {
+        id: uid('esc'),
+        conversation_id: String(data.conversation_id || ''),
+        reason: String(data.reason || 'other'),
+        detail: String(data.detail || ''),
+        status: 'open',
+        created_at: new Date().toISOString(),
+      };
+      escalations.push(row);
+      return row;
+    },
+
+    async listEscalations() {
+      return escalations.slice();
+    },
+
+    async listBookings() {
+      return bookings.slice();
+    },
+
+    /** @param {string} listingId */
+    async getInspection(listingId) {
+      return inspections.get(String(listingId)) ?? null;
+    },
+
+    /** @param {any} row */
+    async saveInspection(row) {
+      inspections.set(String(row.listing_id), row);
+      return row;
+    },
+
+    /** @param {string} key @param {any} result */
     async putIdempotency(key, result) {
       idempotency.set(key, result);
       return result;
@@ -224,6 +283,9 @@ export function memoryStore() {
       holds: holds.length,
       payments: payments.size,
       idempotency: idempotency.size,
+      bookings: bookings.length,
+      escalations: escalations.length,
+      inspections: inspections.size,
     }),
   };
 

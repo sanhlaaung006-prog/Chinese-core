@@ -12,73 +12,102 @@
 //
 // Everything here is pure and synchronous, so it can run on every message.
 
-// Zawgyi and Unicode share most code points; the differences are systematic.
-// A full converter is a large table. These cover the sequences that decide
-// whether text is Zawgyi rather than which syllable it is.
-const ZAWGYI_MARKERS = /[\u1039\u103A\u103B\u103C\u103D\u103E\u102B\u102C\u1031\u1036\u1037\u1038]/;
+// Zawgyi and Unicode share almost every code point, which is why detecting the
+// encoding from a short string is genuinely hard. The trap that caught this code
+// once: U+103C is ya-pin in Unicode (ပြ) and ra-hswe in Zawgyi (ြပ). Burmese
+// words are full of ပြ, so treating U+103C as a Zawgyi marker silently mangles
+// ordinary Unicode text — including the word ငွေလွှဲ, which then fails to match
+// its own scam keyword.
+//
+// So the test here is structural, not a character whitelist. Unicode ordering
+// rules are strict; Zawgyi violates them constantly. Any violation means Zawgyi.
 const UNICODE_MARKERS = /[\u1031\u103A\u1039]/;
 
-// Zawgyi stores the medials and vowels in a different order and range. The
-// mapping below is the high-value subset: the characters that change the
-// meaning of a scam keyword.
+// Zawgyi -> Unicode, the subset that matters for keyword matching.
+//
+// Two structural differences do almost all the work:
+//   U+1039 in Zawgyi is a "killer" mark that ends a syllable. In Unicode it is a
+//         virama that stacks the NEXT consonant, so a Zawgyi killer before a
+//         vowel sign or at end of word has no Unicode equivalent and is dropped.
+//   U+103C is ra-hswe in Zawgyi but ya-pin in Unicode. Converting Zawgyi to
+//         Unicode means turning it into U+103B.
+//
+// This is applied only to text that tested positive for Zawgyi. Running it on
+// Unicode would destroy valid Burmese, which is exactly what an earlier version
+// did by testing for U+103C alone.
 /** @type {Array<[RegExp,string]>} */
 const ZAWGYI_MAP = [
-  // digits
-  [/\u1040/g, '၀'],
-  // ေ (U+1031) placement: Zawgyi puts it before the consonant, Unicode after
-  // handled by the reorder pass below
-  // ြ  (U+103C) -> ျ (U+103B) ra-hswe vs ya-pin
+  // A killer mark not followed by a consonant is a syllable terminator: drop it.
+  [/\u1039(?![\u1000-\u1021])/g, ''],
+  // ra-hswe -> ya-pin, but never on top of a stack mark we just removed.
   [/\u103C/g, '\u103B'],
-  // ွ (U+103D) -> ဝ (U+103D) medial wa, same code point, spacing differs
-  // ှ (U+103E) -> ဟ (U+103E)
-  // Zawgyi ဳ (U+1033) -> Unicode ဲ (U+1032)
+  // Zawgyi ဳ -> Unicode ဲ
   [/\u1033/g, '\u1032'],
-  // Zawgyi ဴ (U+1034) -> Unicode ို (U+102D U+102F)
+  // Zawgyi ဴ -> Unicode ို
   [/\u1034/g, '\u102D\u102F'],
-  // Zawgyi ံ (U+1036) stays; Zawgyi ါ (U+102B) long gyi
-  // Zawgyi ဂဲ -> Unicode ဂယ်
-  [/ဲ/g, '\u1032'],
 ];
 
 /**
  * Is this Zawgyi rather than Unicode?
- * Heuristic: Zawgyi uses U+1039 (virama) far less, and stacks vowels in a way
- * Unicode never does. This errs toward "probably Zawgyi" only when the text
- * contains Zawgyi-only sequences.
+ *
+ * Detecting the encoding from a short string is genuinely hard: the two share
+ * almost every code point. This looks only for structures that Unicode cannot
+ * produce, because a false positive is worse than a miss. A false positive
+ * rewrites valid Burmese into garbage, which is what happened in the first
+ * version of this function: it treated U+103C as a Zawgyi marker, but U+103C is
+ * ya-pin in Unicode (ပြ), so words like ပြီး turned into nonsense and then failed
+ * to match their own scam keywords.
+ *
  * @param {string} text
  */
 export function isZawgyi(text) {
   const t = String(text || '');
   if (!/[\u1000-\u109F]/.test(t)) return false; // no Myanmar script at all
-  // U+1031 (ေ) followed by a consonant is correct Unicode; followed by another
-  // vowel sign it is Zawgyi. This is the highest-signal single test.
-  if (/\u1031[\u102B-\u1032\u1036-\u1038]/.test(t)) return true;
-  // Zawgyi writes ြ as U+103C after the consonant; Unicode uses U+103B.
-  if (/\u103C/.test(t)) return true;
-  // A stacked consonant in Zawgyi uses U+1039 with a following consonant that
-  // Unicode would not stack.
-  return ZAWGYI_MARKERS.test(t) && !UNICODE_MARKERS.test(t);
+
+  // U+1039 (virama) stacks the consonant that follows it. Zawgyi also uses it as
+  // a general killer mark, so it appears before a vowel sign, a tone mark, or at
+  // the end of a word. Unicode cannot represent any of those.
+  //
+  //   ဖုန္  = ... 1014 1039   then nothing   -> Zawgyi
+  //   သည္  = ... 100A 1039   then nothing   -> Zawgyi
+  //   မင်္ဂလာ = ... 103A 1039 1002          -> Unicode, virama then consonant
+  if (/\u1039(?![\u1000-\u1021])/.test(t)) return true;
+
+  // ေ before its consonant. Unicode puts the vowel sign after the cluster;
+  // Zawgyi puts it first because the encoding is designed to look right on
+  // screen, not to store in order.
+  if (/(^|\s)\u1031[\u1000-\u1021]/.test(t)) return true;
+
+  // Two stack marks in a row, or a vowel sign repeated, is not representable.
+  if (/\u1039\u1039/.test(t)) return true;
+  if (/[\u102B\u102C]{2}/.test(t)) return true;
+
+  return false;
 }
 
 /**
- * Best-effort Zawgyi to Unicode. Lossy by design: this is for keyword matching,
- * not for displaying Burmese to a user. Any text shown back to a person comes
- * from the dictionary, never from this function.
+ * Best-effort Zawgyi to Unicode. Lossy by design: this exists so keyword
+ * matching does not silently miss a Zawgyi message, not so Burmese can be shown
+ * back to a person. Any Burmese a user reads comes from the dictionary.
  * @param {string} text
  * @returns {string}
  */
 export function zawgyiToUnicode(text) {
   let t = String(text || '');
-  if (!isZawgyi(t)) return t;
+  if (!isZawgyi(t)) return t; // never touch text that is already Unicode
+
   for (const entry of ZAWGYI_MAP) {
     const [pattern, replacement] = entry;
     if (pattern) t = t.replace(pattern, replacement);
   }
-  // Zawgyi puts ေ before the consonant cluster; Unicode puts it after.
-  // Match ေ + consonant(+stack) and move the vowel sign after it.
+
+  // Zawgyi writes ေ before its consonant; Unicode writes it after the cluster.
   t = t.replace(/\u1031([\u1000-\u1021](?:\u1039[\u1000-\u1021])?)/g, '$1\u1031');
-  // Zawgyi ိ ီ ု ူ ဲ ံ are stored in visual order; Unicode expects logical order.
-  t = t.replace(/([\u102D-\u1030\u1032])([\u1036\u1037\u1038])/g, '$2$1');
+
+  // Zawgyi stores a tone mark after the vowel it modifies; Unicode wants the
+  // tone mark last. Only swap pairs that Unicode does not produce itself.
+  t = t.replace(/([\u102D\u102E\u102F\u1030\u1032])([\u1036\u1037\u1038])/g, '$2$1');
+
   return t;
 }
 
@@ -86,7 +115,7 @@ export function zawgyiToUnicode(text) {
 // Not a transliteration engine — a keyword map for the words that matter in a
 // marketplace conversation. Each entry maps a Latin form to Unicode Burmese.
 const BURGLISH = /** @type {Record<string,string>} */ ({
-  phoun: 'ဖုန်း', phone: 'ဖုန်း', hpone: 'ဖုန်း',
+  phoun: 'ဖုန်း', hpone: 'ဖုန်း', foun: 'ဖုန်း',
   sei: 'ဆေး', 'set': 'ဆက်',
   'kyay zu tin ba deh': 'ကျေးဇူးတင်ပါတယ်', 'kyayzu': 'ကျေးဇူးတင်',
   'min ga lar par': 'မင်္ဂလာပါ', mingalar: 'မင်္ဂလာ',
@@ -105,6 +134,24 @@ const BURGLISH = /** @type {Record<string,string>} */ ({
   'taung': 'တောင်', 'myo': 'မြို့', 'lain': 'လမ်း',
   'htt': '', // filler
 });
+
+// Words that only appear in Burglish, never in English. Two of them in one
+// message is a reliable signal; one is not, because "ko" and "ma" are also
+// names and abbreviations.
+const BURGLISH_ONLY = [
+  'phoun', 'hpone', 'kyayzu', 'kyay zu', 'mingalar', 'min ga lar', 'be lauk le',
+  'belaukle', 'shi la', 'shila', 'ma shi bu', 'mashibu', 'lo ya da', 'ya ma la',
+  'kyay zu tin ba deh', 'zay', 'ngwe', 'lai de', 'lai me', 'pe ba de',
+];
+
+/** @param {string} text */
+function looksBurglish(text) {
+  const t = String(text || '').toLowerCase();
+  // Any marker is enough: these words do not exist in English, so one is proof.
+  // The earlier threshold of two missed short messages like "shi la", which is
+  // the most common message a buyer sends.
+  return BURGLISH_ONLY.some((word) => t.includes(word));
+}
 
 const BURGLISH_KEYS = Object.keys(BURGLISH)
   .filter((k) => BURGLISH[k])
@@ -151,9 +198,14 @@ export function normalize(input) {
   t = t.replace(/[\u0964\u0965]/g, '.'); // devanagari danda, common in copied text
   t = t.replace(/\s+/g, ' ').trim();
   if (isZawgyi(t)) t = zawgyiToUnicode(t);
-  // Burglish only applies to text with no Myanmar characters at all, because a
-  // mixed message is already half-typed in Burmese and the map would mangle it.
-  if (!/[\u1000-\u109F]/.test(t) && /[a-z]/i.test(t)) t = burglishToUnicode(t);
+  // Burglish only applies when the text is actually Burglish.
+  //
+  // The first version ran on any Latin text with no Myanmar characters, which
+  // meant an ordinary English question had its words rewritten as Burmese —
+  // "phone" became ဖုန်း, the message then tested as Burmese, and the assistant
+  // replied in the wrong language. Burglish is distinguished by its vocabulary,
+  // not by its alphabet.
+  if (!/[\u1000-\u109F]/.test(t) && looksBurglish(t)) t = burglishToUnicode(t);
   return t;
 }
 
