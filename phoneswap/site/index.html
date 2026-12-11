@@ -64,18 +64,18 @@
       <h2 data-k="sellH">Sell your phone</h2>
       <p class="lede" data-k="sellP">Write the truth and you get a low score. The checker reads your description the same way a cautious buyer would.</p>
       <form id="sellForm" class="form" novalidate>
-        <label data-k="lmodel">Model<input name="model" placeholder="iPhone 12" required></label>
+        <label><span data-k="lmodel">Model</span><input name="model" placeholder="iPhone 12" required></label>
         <div class="row">
-          <label data-k="lprice">Asking price (Ks)<input name="price" inputmode="numeric" placeholder="780000" required></label>
-          <label data-k="limei">IMEI (15 digits)<input name="imei" inputmode="numeric" placeholder="356938035643809"></label>
+          <label><span data-k="lprice">Asking price (Ks)</span><input name="price" inputmode="numeric" placeholder="780000" required></label>
+          <label><span data-k="limei">IMEI (15 digits)</span><input name="imei" inputmode="numeric" placeholder="356938035643809"></label>
         </div>
-        <label data-k="ldesc">Description<textarea name="description" rows="3" placeholder="Used 14 months, small scratch on the back, battery 89%. Meet at Diamond Plaza, Mandalay."></textarea></label>
+        <label><span data-k="ldesc">Description</span><textarea name="description" rows="3" placeholder="Used 14 months, small scratch on the back, battery 89%. Meet at Diamond Plaza, Mandalay."></textarea></label>
         <fieldset>
           <legend data-k="lchecks">Before you publish</legend>
           <label class="chk"><input type="checkbox" name="meetupOk" checked><span data-k="cmeet">I can meet in a public place</span></label>
           <label class="chk"><input type="checkbox" name="photosOriginal" checked><span data-k="cphotos">The photos are of this actual phone</span></label>
         </fieldset>
-        <label data-k="lphone">Contact (kept private)<input name="phone" placeholder="09…"></label>
+        <label><span data-k="lphone">Contact (kept private)</span><input name="phone" placeholder="09…"></label>
         <button class="btn" type="submit" data-k="publish">Check and publish</button>
       </form>
       <p class="tiny" id="sellMsg" role="status" aria-live="polite"></p>

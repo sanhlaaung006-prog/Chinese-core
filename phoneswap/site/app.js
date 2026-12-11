@@ -12,7 +12,7 @@ const SAMPLES = [
     imei:'490154203237518', condition:'Good, minor wear',
     township:'Maha Aung Myay', description:'Selling because I upgraded. Meet at Yadanar Mall, open to inspection.', age:260 },
   { model:'Redmi Note 11', storage:'64GB', color:'Graphite', price:295000, guide:310000,
-    imei:'353918052211372', condition:'Fair, small dent',
+    imei:'353918052211378', condition:'Fair, small dent',
     township:'Pyigyitagon', description:'Works fine, dent on the corner. Come and test it first.', age:95 },
   { model:'iPhone 11 · "urgent"', storage:'64GB', color:'Black', price:180000, guide:520000,
     imei:'123456', condition:'Like new',
@@ -70,16 +70,34 @@ const dict = {
     chatH:'手机哥', chatFoot:'回答由 AI 生成。拿到手机之前，绝不要先付钱。',
   }
 };
-const t = k => (dict[state.lang] || {})[k];
+// English is the source language in the markup, not in the dictionary. Capture it
+// once so switching back to English restores it. Without this, the third click of
+// the language button left the page stuck in the previous language: the keys were
+// found, the translation was missing, and nothing was written.
+const SOURCE_EN = new Map();
+function captureEnglish() {
+  if (SOURCE_EN.size) return;
+  document.querySelectorAll('[data-k]').forEach(el => {
+    if (el.children.length === 0) SOURCE_EN.set(el.dataset.k, el.textContent);
+  });
+}
+const t = k => state.lang === 'en'
+  ? SOURCE_EN.get(k)
+  : (dict[state.lang] || {})[k];
 
 function applyLang() {
   document.querySelectorAll('[data-k]').forEach(el => {
     const v = t(el.dataset.k);
-    if (v) el.textContent = v;
+    // Only touch leaf nodes. An element with children may be wrapping an input,
+    // and textContent would delete it. This bug ate the whole sell form once.
+    if (v && el.children.length === 0) el.textContent = v;
   });
   document.documentElement.lang = state.lang === 'my' ? 'my' : state.lang === 'zh' ? 'zh' : 'en';
   renderListings();
   resetChat();
+  // Repaint the live score so the panel matches the new language, but never let
+  // this abort the localisation: a throw here once left the page half-translated.
+  try { paint(assess(currentForm(), {})); } catch { /* first paint, no form yet */ }
 }
 
 /* ---------------------------------------------------------- risk in browser */
@@ -141,12 +159,13 @@ const bandPill = document.getElementById('bandPill');
 const signalsEl = document.getElementById('signals');
 
 function currentForm() {
+  if (!form) return { price:0, description:'' };
   const fd = new FormData(form);
   return {
     model: fd.get('model') || '', price: Number(fd.get('price')) || 0,
     imei: fd.get('imei') || '', description: fd.get('description') || '',
     phone: fd.get('phone') || '',
-    meetupOk: form.meetupOk.checked, photosOriginal: form.photosOriginal.checked,
+    meetupOk: fd.get('meetupOk') !== null, photosOriginal: fd.get('photosOriginal') !== null,
   };
 }
 
@@ -262,13 +281,23 @@ document.getElementById('chatForm').addEventListener('submit', async (e) => {
 });
 
 /* --------------------------------------------------------------- language */
-document.getElementById('langBtn').addEventListener('click', () => {
-  state.lang = state.lang === 'en' ? 'my' : state.lang === 'my' ? 'zh' : 'en';
-  document.getElementById('langBtn').textContent =
-    state.lang === 'en' ? 'မြန်မာ' : state.lang === 'my' ? '中文' : 'English';
+const ORDER = ['en', 'my', 'zh'];                       // one source of truth
+const HINT  = { en:'မြန်မာ', my:'中文', zh:'English' };  // label = what you get next
+
+function setLang(lang) {
+  if (!ORDER.includes(lang)) lang = 'en';               // never land on undefined
+  state.lang = lang;
   applyLang();
+  document.getElementById('langBtn').textContent = HINT[lang];
+  document.getElementById('langBtn').dataset.lang = lang;  // observable for tests
+}
+
+document.getElementById('langBtn').addEventListener('click', () => {
+  const i = ORDER.indexOf(state.lang);
+  setLang(ORDER[(i + 1) % ORDER.length]);
 });
 
 /* ---------------------------------------------------------------- startup */
+captureEnglish();
 loadListings();
 resetChat();

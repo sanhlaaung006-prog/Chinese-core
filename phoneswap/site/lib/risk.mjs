@@ -41,6 +41,9 @@ const PRESSURE = [
 const ADVANCE = [
   'deposit first','pay first','advance payment','bank transfer only','kbzpay first',
   'wave first','half payment','prepaid courier','booking fee',
+  // colloquial phrasings a real seller/scammer actually types
+  'pay deposit','deposit by','deposit via','transfer first','kpay first',
+  'pay before','money first','send money first','payment upfront','upfront payment',
   'အပ်ငွေ','ကြိုတင်ငွေ','ငွေကြိုလွှဲ','ကြိုပြီးလွှဲ','ကြိုတင်ပေးငွေ',
 ];
 const NO_MEET = [
@@ -74,7 +77,12 @@ export function assess(listing, ctx = {}) {
   }
 
   // 2. Money before the meeting. Nobody legitimate needs this.
-  const adv = has(text, ADVANCE);
+  // The pattern that matters: money moving before a meeting, in whatever words.
+  const money = /(pay|deposit|transfer|kpay|kbzpay|wave ?money|cb pay)/;
+  const early = /(before|first|upfront|in advance| ahead)/;
+  const meeting = /(meet|meeting|see it|inspect|view it)/;
+  const moneyFirst = money.test(text) && early.test(text) && meeting.test(text) ? ['money before meeting'] : [];
+  const adv = [...new Set([...has(text, ADVANCE), ...moneyFirst])];
   if (adv.length) add('advance', 'Asks for money before meeting', 30,
     `mentions ${adv.slice(0, 3).join(', ')}`);
 

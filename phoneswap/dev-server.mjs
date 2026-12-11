@@ -27,7 +27,7 @@ const samples = [
     imei:'490154203237518', condition:'Good, minor wear', township:'Maha Aung Myay',
     description:'Selling because I upgraded. Meet at Yadanar Mall, open to inspection.', age:260 },
   { id:'a3', model:'Redmi Note 11', storage:'64GB', color:'Graphite', price:295000, guide:310000,
-    imei:'353918052211372', condition:'Fair, small dent', township:'Pyigyitagon',
+    imei:'353918052211378', condition:'Fair, small dent', township:'Pyigyitagon',
     description:'Works fine, dent on the corner. Come and test it first.', age:95 },
 ];
 let listings = samples.map(l => {
@@ -42,10 +42,20 @@ const send = (res, code, body, type='application/json') => {
     'access-control-allow-headers':'content-type', 'cache-control':'no-store' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 };
-const readBody = req => new Promise(r => { let b=''; req.on('data', c => b+=c);
-  req.on('end', () => { try { r(JSON.parse(b || '{}')); } catch { r({}); } }); });
+const readBody = req => new Promise(r => {
+  let b = ''; let size = 0;
+  req.on('data', c => { size += c.length; if (size > 512_000) { r({}); req.destroy(); return; } b += c; });
+  req.on('end', () => {
+    try {
+      const v = JSON.parse(b || '{}');
+      // Only an object is a valid body. "null", "[1,2,3]" and 42 are not.
+      r(v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+    } catch { r({}); }
+  });
+});
 
 const server = http.createServer(async (req, res) => {
+ try {
   const url = new URL(req.url, 'http://x');
   if (req.method === 'OPTIONS') return send(res, 204, '');
 
@@ -56,7 +66,7 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/api/listings' && req.method === 'POST') {
     const b = await readBody(req);
     const price = Number(b.price), imei = String(b.imei || '').replace(/\D/g,'');
-    if (!b.model || !Number.isFinite(price) || price < 10000)
+    if (!b.model || !Number.isFinite(price) || price < 10000 || price > 500_000_000)
       return send(res, 400, { error:'invalid' });
 
     const blocked = reports.filter(r => r.phone && r.phone === b.phone).length >= 2;
@@ -64,14 +74,20 @@ const server = http.createServer(async (req, res) => {
       description:b.description, accountAgeDays:0, phone:b.phone,
       meetupOk:b.meetupOk !== false, photosOriginal:b.photosOriginal !== false },
       { blockedPhones: blocked ? [b.phone] : [] });
-    const refused = a.signals.some(s => s.id === 'advance' || s.id === 'blocked_phone');
-    const row = { id:crypto.randomUUID(), model:b.model, storage:b.storage||'', color:b.color||'',
-      price, township:b.township||'—', imei, description:b.description||'', phone:b.phone,
+    const stopIds = a.signals.filter(s => s.id === 'advance' || s.id === 'blocked_phone').map(s => s.id);
+    const refused = stopIds.length > 0;
+    const refusalText = stopIds.includes('blocked_phone')
+      ? 'This phone number is linked to listings other buyers have reported. New listings from it are not accepted until our team reviews it.'
+      : 'This listing asks for money before an in-person inspection, which our rules do not allow.';
+    const cut = (v, n) => String(v ?? '').slice(0, n);
+    const row = { id:crypto.randomUUID(), model:cut(b.model,120), storage:cut(b.storage,32), color:cut(b.color,32),
+      price, township:cut(b.township,64) || '—', imei:imei.slice(0,20), description:cut(b.description,4000), phone:cut(b.phone,32),
       risk_score:a.score, risk_band:a.band.id };
+    if (listings.length >= 500) return send(res, 429, { error:'listing_limit' });
     listings.push(row);
     return send(res, refused ? 422 : 201, {
       id:row.id, score:a.score, band:a.band, signals:a.signals,
-      refusedReason: refused ? 'This listing asks for payment before inspection, which our rules do not allow.' : null,
+      refusedReason: refused ? refusalText : null,
     });
   }
 
@@ -97,6 +113,11 @@ const server = http.createServer(async (req, res) => {
     if (err) return send(res, 404, 'not found', 'text/plain');
     send(res, 200, buf, TYPES[path.extname(file)] || 'application/octet-stream');
   });
+  } catch (e) {
+    // A bad request must never take the server down. This one did, once.
+    console.error('handler error:', e.message);
+    if (!res.headersSent) send(res, 500, { error: 'server_error' });
+  }
 });
 
 server.listen(PORT, '0.0.0.0', () =>

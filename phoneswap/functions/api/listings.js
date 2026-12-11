@@ -36,7 +36,9 @@ export async function onRequestPost({ request, env }) {
   const model = String(b.model || '').trim();
   const price = Number(b.price);
   if (!model) return json({ error: 'model_required' }, 400);
-  if (!Number.isFinite(price) || price < 10000) return json({ error: 'price_invalid' }, 400);
+  if (!Number.isFinite(price) || price < 10000 || price > 500_000_000)
+    return json({ error: 'price_invalid' }, 400);
+  if (model.length > 120) return json({ error: 'model_too_long' }, 400);
 
   const imei = String(b.imei || '').replace(/\D/g, '');
   // We store only the last four. The full IMEI is the owner's identifier and does
@@ -63,7 +65,12 @@ export async function onRequestPost({ request, env }) {
   }, { blockedPhones, knownImeis });
 
   // A listing that asks for money up front is refused before it is stored.
-  const hardStop = assessment.signals.some(s => s.id === 'advance' || s.id === 'blocked_phone');
+  const hardStopIds = assessment.signals
+    .filter(s => s.id === 'advance' || s.id === 'blocked_phone').map(s => s.id);
+  const hardStop = hardStopIds.length > 0;
+  const refusalText = hardStopIds.includes('blocked_phone')
+    ? 'This phone number is linked to listings other buyers have reported. New listings from it are not accepted until our team reviews it.'
+    : 'This listing asks for money before an in-person inspection, which our rules do not allow.';
   const status = hardStop ? 'refused' : 'active';
 
   const id = crypto.randomUUID();
@@ -83,9 +90,7 @@ export async function onRequestPost({ request, env }) {
     score: assessment.score, band: assessment.band,
     signals: assessment.signals,
     imeiValid: imei ? imeiValid(imei) : null,
-    refusedReason: hardStop
-      ? 'This listing asks for payment before inspection, which our rules do not allow.'
-      : null,
+    refusedReason: hardStop ? refusalText : null,
   }, status === 'refused' ? 422 : 201);
 }
 
