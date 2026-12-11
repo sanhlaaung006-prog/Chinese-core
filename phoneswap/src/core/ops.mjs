@@ -129,8 +129,19 @@ export function summariseEvidence(code, evidence = {}) {
       const named = patterns.map((p) => (p === 'myanmar_phone' ? 'a phone number' : 'a messaging handle'));
       return named.length ? `Found ${named.join(' and ')}.` : 'Contact details found.';
     }
+    case RULES.DEPOSIT_FIRST:
+      return 'The description asks for money before a meeting, or a booking fee to hold the phone.';
+    case RULES.CHALLENGE_MISSING:
+      return 'No challenge code was supplied, so ownership of the handset was never demonstrated.';
+    case RULES.PAYMENT_SCREENSHOT_ONLY:
+      return 'Payment was claimed with a screenshot and no provider reference in the ledger.';
+    case RULES.ACTIVATION_LOCK:
+      return 'The phone is still tied to an account, so a buyer would receive a locked handset.';
     default:
-      return Object.keys(e).length ? JSON.stringify(e) : 'No additional evidence.';
+      // A code with a structured evidence blob should never print raw JSON at a
+      // person. Name the keys, which is honest and readable, rather than the
+      // whole object.
+      return Object.keys(e).length ? `Recorded: ${Object.keys(e).join(', ')}.` : 'No additional evidence.';
   }
 }
 

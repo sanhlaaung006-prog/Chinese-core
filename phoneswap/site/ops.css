@@ -1,0 +1,109 @@
+/* The operations screens.
+   Same ground, same ink, same hairline rules as the shop. No new colours, no
+   cards with shadows, no radius beyond 2px: a queue is a list, and it should
+   read like one. */
+
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:16px; top:12px; z-index:40; background:var(--ink); color:#fff;
+  padding:10px 14px; border-radius:var(--r)}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0); white-space:nowrap; border:0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em;
+  background:var(--band); padding:1px 5px; border-radius:var(--r)}
+
+.head{padding:56px 0 8px}
+.rules-line{max-width:78ch; font-size:.92rem; color:var(--body); margin-top:0}
+.head h1{max-width:20ch}
+
+/* totals: a rule above, no boxes */
+.totals{display:flex; gap:32px; flex-wrap:wrap; border-top:1px solid var(--rule);
+  padding-top:16px; margin:28px 0 8px}
+.tot{font-size:.86rem; color:var(--muted); letter-spacing:.02em}
+.tot b{display:block; font-size:1.7rem; font-weight:600; color:var(--ink);
+  line-height:1.1; font-variant-numeric:tabular-nums}
+.tot[data-t="blocking"] b{color:var(--clay)}
+
+/* ---------------------------------------------------------------- the queue */
+.queue{margin:24px 0 0; border-top:1px solid var(--rule)}
+.empty{padding:32px 0; color:var(--muted); margin:0}
+
+.hold{display:grid; grid-template-columns:1fr 260px; gap:32px; align-items:start;
+  padding:26px 0; border-bottom:1px solid var(--rule)}
+.hold-main h3{margin:0 0 4px; font-size:1.12rem}
+.hold-meta{font-size:.86rem; color:var(--muted); margin:0 0 14px}
+.hold-meta .price{color:var(--ink); font-weight:600}
+
+.rule{display:flex; gap:10px; align-items:baseline; margin:0 0 8px}
+.rule code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.74rem;
+  letter-spacing:.02em; text-transform:uppercase; color:var(--clay);
+  border:1px solid currentColor; padding:2px 6px; border-radius:var(--r);
+  white-space:nowrap}
+.rule .title{font-weight:600; color:var(--ink); font-size:.95rem}
+.rule .what{font-size:.87rem; color:var(--body); margin:0}
+
+.evidence{font-size:.88rem; margin:8px 0 0; padding:10px 12px;
+  background:var(--band); border-left:2px solid var(--amber); border-radius:0}
+.evidence b{color:var(--ink); font-weight:600}
+
+.hold-side{display:flex; flex-direction:column; gap:8px; padding-top:2px}
+.hold-side .when{font-size:.78rem; color:var(--muted); margin:0 0 4px}
+.hold-side button{width:100%; text-align:left}
+
+/* a strip is not a blocker: it reads quieter than a hold */
+.hold[data-action="strip"]{background:transparent}
+.hold[data-action="strip"] .rule code{color:var(--amber)}
+
+/* ------------------------------------------------------------ inspection form */
+.inspect{margin:72px 0 0; padding:48px 0 80px; border-top:1px solid var(--rule)}
+.inspect h2{max-width:24ch}
+.inspect form{margin-top:28px; max-width:760px}
+.field{margin:0 0 22px}
+.field > label, .checks legend{display:block; font-weight:600; color:var(--ink);
+  font-size:.92rem; margin-bottom:6px}
+.field input, .field select{
+  width:100%; font:inherit; font-size:.95rem; color:var(--ink);
+  background:var(--card); border:1px solid var(--rule); border-radius:var(--r);
+  padding:11px 12px; max-width:420px}
+.field input:focus, .field select:focus{border-color:var(--ink)}
+.hint{font-size:.82rem; color:var(--muted); margin:6px 0 0; max-width:60ch}
+
+.checks{border:0; padding:0; margin:0 0 24px}
+.checks legend{padding:0}
+#checks{border-top:1px solid var(--rule)}
+.check{display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center;
+  padding:13px 0; border-bottom:1px solid var(--rule)}
+.check-label{font-size:.94rem; color:var(--ink); margin:0}
+.check-label span{display:block; font-size:.81rem; color:var(--muted); font-weight:400;
+  margin-top:3px; max-width:56ch; line-height:1.45}
+.check-label .fail-means{color:var(--body); border-left:2px solid var(--rule);
+  padding-left:8px; margin-top:6px}
+.check-req{font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--amber); margin-left:6px; font-weight:600}
+
+.seg{display:flex; border:1px solid var(--rule); border-radius:var(--r); overflow:hidden}
+.seg label{position:relative; cursor:pointer}
+.seg input{position:absolute; opacity:0; width:1px; height:1px}
+.seg span{display:block; padding:7px 12px; font-size:.83rem; color:var(--body);
+  background:var(--card); border-left:1px solid var(--rule); white-space:nowrap}
+.seg label:first-child span{border-left:0}
+.seg input:checked + span{background:var(--ink); color:#fff}
+.seg input:focus-visible + span{outline:2px solid var(--green); outline-offset:-2px}
+
+.actions{margin-top:8px}
+
+/* verdict */
+.verdict{margin-top:28px; padding:20px 22px; background:var(--card);
+  border:1px solid var(--rule); border-left-width:3px; border-radius:var(--r); max-width:760px}
+.verdict h3{margin:0 0 6px; font-size:1rem}
+.verdict p{margin:0; font-size:.9rem}
+.verdict[data-v="passed"]{border-left-color:var(--green)}
+.verdict[data-v="failed"]{border-left-color:var(--clay)}
+.verdict ul{margin:10px 0 0; padding-left:20px; font-size:.88rem}
+.verdict li{margin:3px 0}
+
+@media (max-width:760px){
+  .hold{grid-template-columns:1fr; gap:18px}
+  .hold-side{flex-direction:row; flex-wrap:wrap}
+  .hold-side button{width:auto}
+  .check{grid-template-columns:1fr; gap:8px}
+}

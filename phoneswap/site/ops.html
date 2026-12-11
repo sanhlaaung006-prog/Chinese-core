@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold queue and inspection — PhoneSwap MM</title>
+<meta name="description" content="The operations screens: listings held by the fraud gate, and the eight-point inspection that decides whether a phone can be listed.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ops.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="index.html">Phone<b>Swap</b> <span>MM</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Shop</a>
+      <a href="ops.html" aria-current="page">Operations</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- ------------------------------------------------------------ the queue -->
+  <section class="head">
+    <p class="kicker">Operations</p>
+    <h1>Held before it could be sold</h1>
+    <p class="lede">
+      Every listing below was stopped by a rule, not a score. The rule that
+      fired and the evidence behind it are shown with each one, because a hold
+      that cannot be explained cannot be appealed.
+    </p>
+    <p class="rules-line">
+      A listing is held when its IMEI is already on a visible listing, when its
+      price is under 70% of the median for that model, storage and grade, when
+      the challenge code is missing or expired, or when the phone is still tied
+      to an account. Off-platform contact details are stripped and the escrow
+      badge is removed rather than holding the listing, because a phone number
+      is not proof of fraud.
+    </p>
+    <div class="totals" id="totals" aria-live="polite">
+      <span class="tot" data-t="blocking"><b>—</b> held</span>
+      <span class="tot" data-t="stripped"><b>—</b> flagged, escrow badge removed</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="queue-h">
+    <h2 id="queue-h" class="sr-only">Hold queue</h2>
+    <div id="queue" class="queue">
+      <p class="empty">Loading the queue.</p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------- inspection form -->
+  <section class="inspect" aria-labelledby="inspect-h">
+    <h2 id="inspect-h">Inspection</h2>
+    <p class="lede">
+      A listing leaves this queue for an inspection, never for the shop floor.
+      The eight checks below are what stands between a held phone and a buyer.
+      The <span class="mono">*#06#</span> dial code is the one a seller cannot
+      fake with a description.
+    </p>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="listingId">Listing</label>
+        <select id="listingId" name="listing_id" required></select>
+        <p class="hint">Only listings that cleared the queue appear here.</p>
+      </div>
+
+      <div class="field">
+        <label for="inspector">Inspected by</label>
+        <input id="inspector" type="text" name="inspector" required autocomplete="off"
+               placeholder="Your name, as the operator">
+      </div>
+
+      <fieldset class="checks">
+        <legend>The eight checks</legend>
+        <div id="checks"></div>
+      </fieldset>
+
+      <div class="field">
+        <label for="dialed">Last four digits from <span class="mono">*#06#</span></label>
+        <input id="dialed" type="text" name="dialed_imei_last4" inputmode="numeric" maxlength="4"
+               autocomplete="off" placeholder="e.g. 3809">
+        <p class="hint">Dial the code on the phone and read what it shows. If it
+          does not match the listing, the phone is not the one described.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Record inspection</button>
+      </div>
+    </form>
+
+    <div id="verdict" class="verdict" hidden aria-live="polite"></div>
+  </section>
+
+</main>
+
+<script type="module" src="ops.js"></script>
+</body>
+</html>

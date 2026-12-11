@@ -29,7 +29,8 @@ export const MAX_DESCRIPTION = 4_000;
 /**
  * @typedef {{
  *   model:string, storage:string, grade:string, price:number, township:string,
- *   description:string, imei:string, challenge:null|{code:string, expiresAt:string},
+ *   description:string, cleanDescription?:string, imei:string,
+ *   challenge:null|{code:string, expiresAt:string},
  * }} Intake
  */
 
@@ -56,6 +57,11 @@ export function parseIntake(raw) {
   if (price < MIN_PRICE) throw invalid('price', `Price must be at least ${MIN_PRICE} kyat.`);
   if (price > MAX_PRICE) throw invalid('price', 'That price is not credible for a handset.');
 
+  // Keep the description as written, and strip contact details separately.
+  // Stripping first hid the very thing the off-platform rule exists to detect:
+  // by the time the gate read the description the phone number was already
+  // gone, so the strip action could never fire on a real intake. The stored
+  // listing still gets the cleaned text, which is what toListingRow uses.
   const description = normalize(b.description).slice(0, MAX_DESCRIPTION);
   const { text: cleanDescription, removed } = stripContactDetails(description);
 
@@ -76,7 +82,8 @@ export function parseIntake(raw) {
       grade: String(b.grade || 'B').trim().toUpperCase().slice(0, 1),
       price,
       township: normalize(b.township).slice(0, 64),
-      description: cleanDescription,
+      description,          // as written, for the gate to read
+      cleanDescription,     // contact details removed, for the store
       imei,
       challenge,
     },
@@ -107,6 +114,8 @@ export function decide(input) {
     storage: intake.storage,
     grade: intake.grade,
     price: intake.price,
+    // The raw description, not the cleaned one. The off-platform rule has to
+    // see the contact details to strip them.
     description: intake.description,
     // The gate receives the hash, not the serial, so it compares the same
     // identifier the unique index does.
@@ -156,7 +165,7 @@ export function toListingRow(intake, decision, opts = {}) {
     imei_last4: intake.imei ? intake.imei.slice(-4) : '',
     imei_hash: intake.imei ? hashValue(intake.imei) : '',
     township: intake.township,
-    description: intake.description,
+    description: intake.cleanDescription ?? intake.description,
     status: decision.nextState,
     rule_codes: decision.codes,
     challenge_code: intake.challenge?.code || null,
