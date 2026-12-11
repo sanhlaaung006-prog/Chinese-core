@@ -1,0 +1,167 @@
+/* Warm sand ground, deep ink, telegraph green for low risk and clay for high.
+   No gradients, no glow, no glassmorphism. Precision and colour do the work. */
+:root{
+  --bg:#f4ede2; --card:#fffdf9; --ink:#171310; --body:#5a4c40; --rule:#d9cbba;
+  --green:#1f5c46; --amber:#b47a1e; --clay:#a8452a; --muted:#93826f; --band:#ece1d1;
+  --r:2px; --w:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--body);
+  font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+@supports (font-variation-settings:normal){body{font-variant-numeric:tabular-nums}}
+h1,h2,h3{color:var(--ink); margin:0 0 .4em; line-height:1.12; letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem); font-weight:600; max-width:16ch}
+h2{font-size:clamp(1.4rem,2.6vw,2rem); font-weight:600}
+h3{font-size:1.05rem; font-weight:600}
+p{margin:0 0 1em}
+a{color:var(--green)}
+.wrap{max-width:var(--w); margin:0 auto; padding:0 24px}
+
+/* bar */
+.bar{position:sticky; top:0; z-index:20; background:rgba(244,237,226,.94);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--rule)}
+.bar-in{display:flex; align-items:center; gap:24px; height:64px}
+.brand{font-size:1.15rem; text-decoration:none; color:var(--ink); letter-spacing:-.02em}
+.brand b{font-weight:700}
+.brand span{color:var(--muted); font-size:.78rem; letter-spacing:.08em; margin-left:2px}
+.nav{display:flex; gap:22px; margin-left:auto}
+.nav a{color:var(--body); text-decoration:none; font-size:.92rem}
+.nav a:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-block; border:1px solid var(--ink); background:var(--ink); color:#fff;
+  padding:12px 20px; border-radius:var(--r); font:inherit; font-size:.92rem; font-weight:500;
+  cursor:pointer; text-decoration:none; transition:transform .06s ease, background .12s ease}
+.btn:hover{background:#000}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:rgba(23,19,16,.05)}
+:focus-visible{outline:2px solid var(--green); outline-offset:2px}
+
+/* hero */
+.hero{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; padding-top:64px; padding-bottom:56px; align-items:center}
+.kicker{font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--amber);
+  font-weight:600; margin-bottom:14px}
+.lede{font-size:1.04rem; max-width:52ch}
+.cta{display:flex; gap:12px; flex-wrap:wrap; margin:24px 0 16px}
+.tiny{font-size:.8rem; color:var(--muted); margin:0}
+.hero-art{position:relative; margin:0; min-height:300px}
+.phone-card{background:var(--card); border:1px solid var(--rule); padding:18px 20px;
+  border-radius:var(--r); box-shadow:0 1px 0 var(--rule)}
+.phone-card+.phone-card{margin-top:-28px; margin-left:52px; position:relative}
+.pc-top{display:flex; align-items:center; gap:8px; font-size:.8rem; color:var(--muted); margin-bottom:8px}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--green)}
+.phone-card.bad .dot{background:var(--clay)}
+.pc-model{color:var(--body); font-size:.82rem}
+.pc-price{font-size:1.5rem; color:var(--ink); font-weight:600; letter-spacing:-.02em; margin-bottom:10px}
+.pc-bar{height:4px; background:var(--band); border-radius:2px; overflow:hidden; margin-bottom:12px}
+.pc-bar i{display:block; height:100%; background:var(--green)}
+.phone-card.bad .pc-bar i{background:var(--clay)}
+.pc-note{display:flex; align-items:center; gap:8px; font-size:.78rem; color:var(--muted); flex-wrap:wrap}
+
+/* sections */
+.section{padding:56px 24px; border-top:1px solid var(--rule)}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:24px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px}
+.card{background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:18px}
+.card h3{margin-bottom:4px}
+.card .m{font-size:.8rem; color:var(--muted); margin-bottom:12px}
+.card .p{font-size:1.18rem; color:var(--ink); font-weight:600; margin-bottom:12px}
+.pill{display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.03em;
+  padding:4px 9px; border-radius:var(--r); background:var(--band); color:var(--body)}
+.pill.low{background:#dceae2; color:var(--green)}
+.pill.caution{background:#f4e6cd; color:var(--amber)}
+.pill.high,.pill.blocked{background:#f2dcd6; color:var(--clay)}
+.card .why{font-size:.78rem; color:var(--muted); margin-top:10px; border-top:1px solid var(--rule); padding-top:10px}
+.card .acts{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px}
+.card .acts .linkbtn{font-size:.76rem; color:var(--muted); cursor:pointer}
+.card .acts .linkbtn:hover{color:var(--clay)}
+.report summary{list-style:none}
+.report summary::-webkit-details-marker{display:none}
+.report-opts{display:grid; gap:4px; margin-top:8px; padding:8px; background:var(--band);
+  border-left:2px solid var(--clay)}
+.report-opts button{border:0; background:none; font:inherit; font-size:.76rem; text-align:left;
+  color:var(--body); padding:4px 6px; cursor:pointer; border-radius:var(--r)}
+.report-opts button:hover{background:var(--card); color:var(--ink)}
+.report-opts button:disabled{color:var(--muted); cursor:default}
+.card.reported{border-color:var(--clay)}
+.card.reported .why{color:var(--clay)}
+#reportMsg:not(:empty){margin-top:14px}
+.skeleton{height:150px; background:var(--band); border-radius:var(--r); animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+/* sell */
+.two-col{display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:start}
+.form{display:grid; gap:14px; max-width:520px}
+label{display:block; font-size:.84rem; color:var(--body); font-weight:500}
+input,textarea{display:block; width:100%; margin-top:6px; padding:11px 12px; font:inherit; font-size:.95rem;
+  color:var(--ink); background:var(--card); border:1px solid var(--rule); border-radius:var(--r)}
+input:focus,textarea:focus{border-color:var(--green); outline:none}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+fieldset{border:1px solid var(--rule); border-radius:var(--r); padding:14px}
+legend{font-size:.8rem; color:var(--muted); padding:0 6px}
+.chk{display:flex; align-items:center; gap:9px; font-size:.88rem; margin:6px 0}
+.chk input{width:16px; height:16px; margin:0; accent-color:var(--green)}
+
+.panel{background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:22px; position:sticky; top:88px}
+.score{font-size:3rem; font-weight:600; color:var(--ink); letter-spacing:-.03em; line-height:1}
+.meter{height:6px; background:var(--band); border-radius:3px; overflow:hidden; margin:14px 0}
+.meter i{display:block; height:100%; background:var(--green); transition:width .25s ease}
+.signals{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:9px}
+.signals li{font-size:.84rem; border-left:2px solid var(--clay); padding-left:10px}
+.signals li b{color:var(--ink); display:block; font-weight:600}
+.signals li span{color:var(--muted); font-size:.78rem}
+#guideNote,#imeiNote{margin:10px 0 0; padding:8px 10px; background:var(--band);
+  border-left:2px solid var(--amber)}
+#imeiNote.ok{border-left-color:var(--green)}
+
+/* how */
+.steps{margin:0; padding-left:1.1rem; display:grid; gap:14px; max-width:70ch}
+.steps b{color:var(--ink); font-weight:600}
+.warn{margin-top:24px; padding:16px 18px; background:var(--band); border-left:3px solid var(--amber);
+  font-size:.9rem; max-width:72ch}
+
+/* assistant — secondary by design.
+   It is a text link in the bar and the footer, and a panel that opens on demand.
+   No floating button, because the product sells a risk check, not a chatbot. */
+.linkbtn{border:0; background:none; padding:2px 0; font:inherit; font-size:.86rem;
+  color:var(--body); cursor:pointer; text-decoration:underline;
+  text-decoration-color:var(--rule); text-underline-offset:3px}
+.linkbtn:hover{color:var(--ink); text-decoration-color:var(--ink)}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0}
+.chat{position:fixed; right:20px; bottom:20px; width:min(390px,calc(100vw - 40px)); z-index:31;
+  background:var(--card); border:1px solid var(--ink); border-radius:var(--r);
+  display:flex; flex-direction:column; max-height:min(600px,calc(100vh - 40px));
+  box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.chat-head{display:flex; align-items:center; gap:10px; padding:14px 16px;
+  border-bottom:1px solid var(--rule); font-size:.92rem; color:var(--ink)}
+.chat-head .tiny{margin-left:auto}
+.x{border:0; background:none; font-size:1.4rem; line-height:1; color:var(--muted); cursor:pointer}
+.chat-log{flex:1; overflow-y:auto; padding:16px; display:grid; gap:10px}
+.msg{padding:10px 13px; border-radius:var(--r); font-size:.9rem; max-width:88%; white-space:pre-wrap}
+.msg.user{background:var(--ink); color:#fff; justify-self:end}
+.msg.bot{background:var(--band); color:var(--body); justify-self:start}
+.msg.err{background:#f2dcd6; color:var(--clay)}
+.chat-form{display:flex; gap:8px; padding:12px; border-top:1px solid var(--rule)}
+.chat-form input{margin:0}
+.chat-form .btn{padding:10px 16px}
+.chat-foot{padding:0 12px 12px; text-align:center}
+
+/* foot */
+.foot{border-top:1px solid var(--rule); padding:32px 0 48px; font-size:.85rem}
+.foot b{color:var(--ink)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr; gap:32px; padding-top:40px}
+  .two-col{grid-template-columns:1fr; gap:32px}
+  .panel{position:static}
+  .nav{display:none}
+  #fabFoot{font-size:.85rem}
+  .hero-art .phone-card+.phone-card{margin-left:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}

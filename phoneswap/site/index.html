@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhoneSwap Myanmar — buy and sell used phones safely</title>
+<meta name="description" content="Second-hand phones in Mandalay. Every listing is scored for fraud risk, and the IMEI check is explained before you meet.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/"><b>Phone</b>Swap<span>MM</span></a>
+    <nav class="nav">
+      <a href="#listings">Browse</a>
+      <a href="#sell">Sell</a>
+      <a href="#how">How we check</a>
+    </nav>
+    <button class="btn ghost" id="langBtn" type="button" aria-label="Switch to မြန်မာ">မြန်မာ</button>
+    <button class="linkbtn" id="fab" type="button" aria-haspopup="dialog" aria-controls="chat" data-k="askLink">Ask Ko Phone</button>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="wrap hero">
+    <div class="hero-txt">
+      <p class="kicker" data-k="kicker">Mandalay · second-hand phones</p>
+      <h1 data-k="h1">A used phone is only a good deal if it is really theirs to sell.</h1>
+      <p class="lede" data-k="lede">Every listing is scored for fraud before it goes live. You see the score, the reasons, and the IMEI check — in plain words, not a black box.</p>
+      <div class="cta">
+        <a class="btn" href="#listings" data-k="cta1">See the phones</a>
+        <a class="btn ghost" href="#sell" data-k="cta2">Sell yours</a>
+      </div>
+      <p class="tiny" data-k="proof">The commonest scam is a deposit request before you meet. We refuse those listings instead of scoring them low.</p>
+    </div>
+    <figure class="hero-art" aria-hidden="true">
+      <div class="phone-card">
+        <div class="pc-top"><span class="dot"></span><span class="pc-model">iPhone 12 · 128GB</span></div>
+        <div class="pc-price">780,000 Ks</div>
+        <div class="pc-bar"><i style="width:22%"></i></div>
+        <div class="pc-note"><span class="pill low">Low risk</span> IMEI valid · meets in public</div>
+      </div>
+      <div class="phone-card bad">
+        <div class="pc-top"><span class="dot"></span><span class="pc-model">Galaxy S21 · "urgent"</span></div>
+        <div class="pc-price">240,000 Ks</div>
+        <div class="pc-bar"><i style="width:88%"></i></div>
+        <div class="pc-note"><span class="pill high">High risk</span> asks for deposit first</div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- listings -->
+  <section id="listings" class="wrap section">
+    <div class="sec-head">
+      <h2 data-k="browse">Latest listings</h2>
+      <p class="tiny" id="listState" data-k="loading">Loading…</p>
+    </div>
+    <!-- cards are rendered here; reporting happens inline on each card -->
+    <div class="grid" id="grid"></div>
+    <p class="tiny" id="reportMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- sell + live check -->
+  <section id="sell" class="wrap section two-col">
+    <div>
+      <h2 data-k="sellH">Sell your phone</h2>
+      <p class="lede" data-k="sellP">Write the truth and you get a low score. The checker reads your description the same way a cautious buyer would.</p>
+      <form id="sellForm" class="form" novalidate>
+        <label><span data-k="lmodel">Model</span><input type="text" name="model" placeholder="iPhone 12" required></label>
+        <div class="row">
+          <label><span data-k="lprice">Asking price (Ks)</span><input type="text" name="price" inputmode="numeric" placeholder="780000" required></label>
+          <label><span data-k="limei">IMEI (15 digits)</span><input type="text" name="imei" inputmode="numeric" placeholder="356938035643809"></label>
+        </div>
+        <label><span data-k="ldesc">Description</span><textarea name="description" rows="3" placeholder="Used 14 months, small scratch on the back, battery 89%. Meet at Diamond Plaza, Mandalay."></textarea></label>
+        <fieldset>
+          <legend data-k="lchecks">Before you publish</legend>
+          <label class="chk"><input type="checkbox" name="meetupOk" checked><span data-k="cmeet">I can meet in a public place</span></label>
+          <label class="chk"><input type="checkbox" name="photosOriginal" checked><span data-k="cphotos">The photos are of this actual phone</span></label>
+        </fieldset>
+        <label><span data-k="lphone">Contact (kept private)</span><input type="tel" name="phone" placeholder="09…"></label>
+        <button class="btn" type="submit" data-k="publish">Check and publish</button>
+      </form>
+      <p class="tiny" id="sellMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <aside class="panel" aria-labelledby="scoreH">
+      <h3 id="scoreH" data-k="scoreH">Live risk check</h3>
+      <div class="score" id="scoreNum">—</div>
+      <div class="meter"><i id="meterFill" style="width:0%"></i></div>
+      <p class="pill-row"><span class="pill" id="bandPill">—</span></p>
+      <ul class="signals" id="signals"></ul>
+      <p class="tiny" id="guideNote" hidden></p>
+      <p class="tiny" id="imeiNote" hidden></p>
+      <p class="tiny" data-k="scoreNote">A score is not a verdict. It tells you what to check before you hand over money.</p>
+    </aside>
+  </section>
+
+  <!-- how we check -->
+  <section id="how" class="wrap section">
+    <h2 data-k="howH">How we check</h2>
+    <ol class="steps">
+      <li><b data-k="s1">The IMEI must pass its check digit.</b> <span data-k="s1b">A real IMEI is 15 digits and passes the Luhn test. This catches a made-up number, not a stolen phone — a stolen handset has a perfectly valid IMEI. Ask to see the box and the receipt.</span></li>
+      <li><b data-k="s2">The price is compared with a guide.</b> <span data-k="s2b">Far below the typical price is the oldest scam there is.</span></li>
+      <li><b data-k="s3">Deposit-before-meeting is refused.</b> <span data-k="s3b">Not scored low — refused. No honest seller needs your money before you hold the phone.</span></li>
+      <li><b data-k="s4">Reported numbers get blocked.</b> <span data-k="s4b">Two independent reports on the same number and it stops being listed.</span></li>
+    </ol>
+    <p class="warn" data-k="warn">We never guarantee a phone is genuine. We cannot inspect it. We can tell you there are no red flags, and exactly what to check at the meetup.</p>
+  </section>
+</main>
+
+<!-- assistant: a secondary tool, reached from the bar and the footer.
+     It is not a floating primary action, because the product's job is the
+     risk check, not a chatbot. -->
+<section class="chat" id="chat" aria-live="polite" hidden aria-labelledby="chatH">
+  <header class="chat-head">
+    <b id="chatH" data-k="chatH">Ko Phone</b>
+    <span class="tiny" data-k="chatSub">Assistant, optional</span>
+    <button class="x" id="chatX" type="button" aria-label="Close assistant">×</button>
+  </header>
+  <div class="chat-log" id="chatLog"></div>
+  <form class="chat-form" id="chatForm">
+    <label class="sr-only" for="chatInput" data-k="chatAsk">Ask a question</label>
+    <input type="text" id="chatInput" placeholder="What should I check before meeting?" autocomplete="off">
+    <button class="btn" type="submit" aria-label="Send">Send</button>
+  </form>
+  <p class="tiny chat-foot" data-k="chatFoot">Answers are generated. Never send money before you hold the phone.</p>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>PhoneSwap MM</b> — a design prototype. Listings shown are examples, not real stock.</p>
+    <p class="tiny">Mandalay, Myanmar · <a href="#how">How the risk score works</a> ·
+      <button class="linkbtn" id="fabFoot" type="button" aria-haspopup="dialog" aria-controls="chat">Ko Phone, the assistant</button></p>
+  </div>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

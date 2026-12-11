@@ -1,0 +1,32 @@
+{
+  "name": "phoneswap",
+  "version": "1.0.0",
+  "description": "A working marketplace for second-hand phones: buyers browse scored listings, sellers publish through a checker that refuses the common scam patterns, and an assistant answers questions in Burmese, English and Chinese.",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "lint": "eslint . && stylelint \"site/**/*.css\" && html-validate site/index.html",
+    "lint:fix": "eslint . --fix && stylelint \"site/**/*.css\" --fix && html-validate site/index.html --fix",
+    "format": "prettier --write \"**/*.{js,mjs,json,css,html,md}\"",
+    "test": "npm run lint && npm run test:unit && npm run test:e2e",
+    "test:unit": "node tests/risk.test.mjs && node tests/functions.test.mjs && node tests/i18n.test.mjs",
+    "test:e2e": "node tests/audit.mjs && node tests/a11y.mjs",
+    "test:load": "node tests/load.mjs",
+    "test:all": "npm test && npm run test:load",
+    "test:a11y": "node tests/a11y.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "html-validate": "^11.28.0",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "stylelint": "^16.26.1",
+    "stylelint-config-standard": "^36.0.1",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true
+}
