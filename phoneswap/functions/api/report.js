@@ -2,6 +2,8 @@
 // Reporting is free and anonymous. Two independent reports on the same number
 // moves it onto the blocked list that the risk engine checks.
 
+import { readJson } from '../_lib/body.mjs';
+
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'content-type',
@@ -19,8 +21,8 @@ const REASONS = ['stolen', 'advance_fee', 'fake_imei', 'not_as_described', 'abus
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: 'no_db' }, 503);
-  let b;
-  try { b = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
+  const { body: b, error, status: badStatus } = await readJson(request);
+  if (error) return json({ error }, badStatus);
 
   const reason = REASONS.includes(b.reason) ? b.reason : 'other';
   const id = String(b.listingId || '').trim();

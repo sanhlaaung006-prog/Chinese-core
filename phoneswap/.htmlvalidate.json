@@ -1,0 +1,11 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-inline-style": "off",
+    "wcag/h30": "off",
+    "wcag/h37": "error",
+    "element-required-attributes": "error",
+    "no-redundant-role": "error",
+    "long-title": ["error", { "maxlength": 70 }]
+  }
+}

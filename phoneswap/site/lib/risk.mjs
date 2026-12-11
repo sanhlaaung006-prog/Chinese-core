@@ -12,6 +12,33 @@ export const BANDS = [
 
 export const bandOf = score => BANDS.find(b => score <= b.max) ?? BANDS[BANDS.length - 1];
 
+// Rough used-handset medians in kyat, Mandalay, for the models a seller is most
+// likely to type. Deliberately broad buckets: this is a tripwire, not an appraisal.
+// It lives here so the browser and the Worker compare against the same number —
+// a price check that only runs after publishing is useless to the seller.
+export const GUIDES = {
+  'iphone 15': 1450000, 'iphone 14': 1150000, 'iphone 13': 900000, 'iphone 12': 720000,
+  'iphone 11': 520000, 'iphone xr': 340000, 'iphone se': 300000, 'iphone 8': 220000,
+  'galaxy s23': 950000, 'galaxy s22': 720000, 'galaxy s21': 520000, 'galaxy s20': 380000,
+  'galaxy a54': 620000, 'galaxy a34': 480000, 'galaxy a14': 300000, 'galaxy note 20': 500000,
+  'redmi note 12': 330000, 'redmi note 11': 295000, 'redmi note 10': 240000,
+  'redmi 10': 200000, 'redmi 12': 280000, 'poco x5': 380000, 'poco m5': 260000,
+  'oppo a78': 340000, 'oppo a58': 280000, 'oppo reno 8': 480000,
+  'vivo y36': 330000, 'vivo y27': 250000, 'realme c55': 280000,
+  'huawei nova 11': 420000, 'infinix hot 30': 210000, 'tecno spark 10': 190000,
+};
+
+// Longest match first so "galaxy s20" cannot be shadowed by a shorter key.
+const GUIDE_KEYS = Object.keys(GUIDES).sort((a, b) => b.length - a.length);
+
+/** Typical asking price for a model name, or 0 when we have no data. */
+export function guideFor(model) {
+  const m = String(model || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (!m) return 0;
+  const hit = GUIDE_KEYS.find((k) => m.includes(k));
+  return hit ? GUIDES[hit] : 0;
+}
+
 // --- helpers ----------------------------------------------------------------
 
 // IMEI is 15 digits and its last digit is a Luhn check digit. Real algorithm:
@@ -132,6 +159,22 @@ export function assess(listing, ctx = {}) {
   return { score, band: bandOf(score), signals: sig.sort((a, b) => b.weight - a.weight) };
 }
 
+// Some signals are not a score, they are a refusal. A listing that asks for money
+// before an inspection is never published, and neither is a number on the report
+// list. Kept here so the dev server and the Worker cannot drift apart, and so the
+// refusal the seller is shown matches the signal that actually fired.
+export const HARD_STOPS = {
+  advance: 'This listing asks for money before an in-person inspection, which our rules do not allow.',
+  blocked_phone:
+    'This phone number is linked to listings other buyers have reported. New listings from it are not accepted until our team reviews it.',
+};
+
+export function hardStopOf(signals = []) {
+  const hit = signals.find((s) => HARD_STOPS[s.id]);
+  return hit ? { id: hit.id, reason: HARD_STOPS[hit.id] } : null;
+}
+
 // A price guide with no data should not silently pass everything. It says so.
+// Called by the live score panel and by the Worker, so both say the same thing.
 export const guideWarning = (price, median) =>
   (!median || !price) ? 'No guide price for this model — price was not checked.' : null;

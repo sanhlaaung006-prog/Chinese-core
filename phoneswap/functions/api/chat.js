@@ -4,6 +4,7 @@
 // and about 130 on a 70B model. Cheap model, tight prompt, real service.
 
 import { SYSTEM } from '../_lib/persona.mjs';
+import { readJson } from '../_lib/body.mjs';
 
 const MODEL = '@cf/ibm-granite/granite-4.0-h-micro';
 const MAX_TURNS = 12;       // keep the context small so neurons go further
@@ -24,8 +25,8 @@ export async function onRequestOptions() {
 }
 
 export async function onRequestPost({ request, env }) {
-  let body;
-  try { body = await request.json(); } catch { return json({ error: 'bad_json' }, 400); }
+  const { body, error, status } = await readJson(request);
+  if (error) return json({ error }, status);
 
   // --- validate before spending a single neuron ---
   const msgs = Array.isArray(body.messages) ? body.messages : [];

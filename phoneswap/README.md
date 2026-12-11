@@ -1,11 +1,11 @@
-# PhoneSwap MM — marketplace with an AI assistant and a fraud detector
+# PhoneSwap MM — a used-phone marketplace that checks for fraud
 
-A working marketplace for second-hand phones: buyers browse scored listings, sellers publish
-through a checker that refuses the common scam patterns, and an assistant answers questions in
-Burmese, English and Chinese.
+Buyers browse scored listings, sellers publish through a checker that refuses the common scam
+patterns, and a small assistant answers questions in Burmese, English and Chinese.
 
-Live demo: run it locally or deploy to Cloudflare Pages. **The fraud engine is the actual product
-here** — the rest of the page exists to show it to a user.
+**The fraud engine is the product.** The assistant is optional help behind a text link — not a
+floating button, not the reason anyone visits. It cannot see a phone, so it is deliberately the
+quietest thing on the page.
 
 ---
 
@@ -21,6 +21,38 @@ here** — the rest of the page exists to show it to a user.
 | Report + auto-block flow | **real**, needs D1 |
 | Sample listings | **fake**, labelled as examples in the page footer |
 | Payments, escrow, shipping | **not built** — deliberately |
+
+---
+
+## Tooling
+
+Everything runs from `phoneswap/`:
+
+```bash
+npm install
+npm run dev          # http://localhost:8080 — the marketplace, real API, in-memory store
+npm test             # lint + unit + end-to-end, in about ten seconds
+npm run test:load    # 600 concurrent reads and 20 hostile request bodies
+```
+
+| Command | What it checks |
+|---|---|
+| `npm run lint` | ESLint (browser + Worker), Stylelint, html-validate |
+| `npm run test:unit` | 104 assertions: risk engine, Worker handlers, translations |
+| `npm run test:e2e` | the real page in jsdom: every button, every language, report to block |
+| `npm run test:a11y` | axe on the rendered page, plus accessible-name checks |
+| `npm run test:load` | throughput, hostile bodies, route probing, crash survival |
+
+`npm test` requires the dev server on :8080 (`npm run dev` in another terminal), because the
+end-to-end suite talks to the real API rather than mocking it.
+
+### Why jsdom and not a real browser
+
+Chromium will not run in the build sandbox this was developed in — it needs `libnspr4` and there is
+no root to install it. jsdom executes the actual `app.js` and `risk.mjs` against the actual
+`index.html` and fires real DOM events, which catches logic, state and crash bugs. It cannot catch
+layout, CSS or touch-target problems. **Open the page on a phone and tap through it** — that part
+is still manual.
 
 ---
 

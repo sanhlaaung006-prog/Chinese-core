@@ -11,7 +11,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { assess, bandOf } from './site/lib/risk.mjs';
+import { assess, guideFor, hardStopOf } from './site/lib/risk.mjs';
 
 const ROOT = path.join(import.meta.dirname, 'site');
 const PORT = Number(process.env.PORT || 8080);
@@ -30,7 +30,7 @@ const samples = [
     imei:'353918052211378', condition:'Fair, small dent', township:'Pyigyitagon',
     description:'Works fine, dent on the corner. Come and test it first.', age:95 },
 ];
-let listings = samples.map(l => {
+const listings = samples.map(l => {
   const a = assess({ price:l.price, guideMedian:l.guide, imei:l.imei, description:l.description,
     accountAgeDays:l.age, meetupOk:true, photosOriginal:true }, {});
   return { ...l, risk_score:a.score, risk_band:a.band.id };
@@ -42,16 +42,32 @@ const send = (res, code, body, type='application/json') => {
     'access-control-allow-headers':'content-type', 'cache-control':'no-store' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 };
-const readBody = req => new Promise(r => {
-  let b = ''; let size = 0;
-  req.on('data', c => { size += c.length; if (size > 512_000) { r({}); req.destroy(); return; } b += c; });
+// Read a JSON body, safely.
+// Returns { body } on success or { tooLarge:true } when the client sent more
+// than the cap. It must NOT destroy the socket: that gives the caller a broken
+// pipe instead of a status code, so a 2 MB post looked like a network failure
+// rather than a clear "413, your body is too big".
+const LIMIT = 512_000;
+const readBody = req => new Promise(resolve => {
+  let b = ''; let size = 0; let tooLarge = false;
+  req.on('data', c => {
+    size += c.length;
+    if (size > LIMIT) {
+      tooLarge = true;
+      b = '';                        // stop accumulating; still drain the stream
+      return;
+    }
+    b += c;
+  });
   req.on('end', () => {
+    if (tooLarge) return resolve({ tooLarge: true });
     try {
       const v = JSON.parse(b || '{}');
       // Only an object is a valid body. "null", "[1,2,3]" and 42 are not.
-      r(v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-    } catch { r({}); }
+      resolve({ body: v && typeof v === 'object' && !Array.isArray(v) ? v : {} });
+    } catch { resolve({ body: {} }); }
   });
+  req.on('error', () => resolve({ body: {} }));
 });
 
 const server = http.createServer(async (req, res) => {
@@ -64,21 +80,20 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { listings: listings.slice().reverse() });
 
   if (url.pathname === '/api/listings' && req.method === 'POST') {
-    const b = await readBody(req);
+    const { body: b, tooLarge } = await readBody(req);
+    if (tooLarge) return send(res, 413, { error:'body_too_large' });
     const price = Number(b.price), imei = String(b.imei || '').replace(/\D/g,'');
     if (!b.model || !Number.isFinite(price) || price < 10000 || price > 500_000_000)
       return send(res, 400, { error:'invalid' });
 
     const blocked = reports.filter(r => r.phone && r.phone === b.phone).length >= 2;
-    const a = assess({ price, guideMedian:Number(b.guideMedian)||0, imei,
+    // Same rule as the Worker: the guide is ours, not the client's.
+    const a = assess({ price, guideMedian:guideFor(b.model), imei,
       description:b.description, accountAgeDays:0, phone:b.phone,
       meetupOk:b.meetupOk !== false, photosOriginal:b.photosOriginal !== false },
       { blockedPhones: blocked ? [b.phone] : [] });
-    const stopIds = a.signals.filter(s => s.id === 'advance' || s.id === 'blocked_phone').map(s => s.id);
-    const refused = stopIds.length > 0;
-    const refusalText = stopIds.includes('blocked_phone')
-      ? 'This phone number is linked to listings other buyers have reported. New listings from it are not accepted until our team reviews it.'
-      : 'This listing asks for money before an in-person inspection, which our rules do not allow.';
+    const stop = hardStopOf(a.signals);
+    const refused = !!stop;
     const cut = (v, n) => String(v ?? '').slice(0, n);
     const row = { id:crypto.randomUUID(), model:cut(b.model,120), storage:cut(b.storage,32), color:cut(b.color,32),
       price, township:cut(b.township,64) || '—', imei:imei.slice(0,20), description:cut(b.description,4000), phone:cut(b.phone,32),
@@ -87,12 +102,13 @@ const server = http.createServer(async (req, res) => {
     listings.push(row);
     return send(res, refused ? 422 : 201, {
       id:row.id, score:a.score, band:a.band, signals:a.signals,
-      refusedReason: refused ? refusalText : null,
+      refusedReason: stop ? stop.reason : null,
     });
   }
 
   if (url.pathname === '/api/report' && req.method === 'POST') {
-    const b = await readBody(req);
+    const { body: b, tooLarge } = await readBody(req);
+    if (tooLarge) return send(res, 413, { error:'body_too_large' });
     const l = listings.find(x => x.id === b.listingId);
     if (!l) return send(res, 404, { error:'not_found' });
     reports.push({ phone:l.phone, reason:b.reason });
@@ -106,7 +122,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // ---- static ----
-  let p = url.pathname === '/' ? '/index.html' : url.pathname;
+  const p = url.pathname === '/' ? '/index.html' : url.pathname;
   const file = path.join(ROOT, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
   if (!file.startsWith(ROOT)) return send(res, 403, 'forbidden', 'text/plain');
   fs.readFile(file, (err, buf) => {
